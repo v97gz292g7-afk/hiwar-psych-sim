@@ -52,13 +52,13 @@
     /* Header */
     .topbar {
       position: sticky; top: 0; z-index: 40;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
       max-width: 1200px; margin: 0 auto; padding: 12px 20px;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
       flex-wrap: wrap;
     }
     .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
@@ -79,13 +79,25 @@
     .nav-btn:hover { background: var(--surface-soft); color: var(--text); }
     .nav-btn.active { background: var(--primary-soft); color: var(--primary-dark); border-color: #99F6E4; }
 
-    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .pill-stat {
       display: inline-flex; align-items: center; gap: 5px;
       padding: 6px 11px; border-radius: 999px;
       background: var(--surface-soft); border: 1px solid var(--border);
       font-size: 0.8rem; font-weight: 600; color: var(--text);
     }
+    .engine-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border);
+      font-size: 0.8rem; font-weight: 700; color: var(--text-muted);
+      cursor: pointer; transition: var(--transition);
+    }
+    .engine-pill:hover { border-color: var(--primary); color: var(--primary-dark); background: var(--primary-soft); }
+    .engine-pill.live { background: var(--success-soft); border-color: #A7F3D0; color: #065F46; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); display: inline-block; }
+    .engine-pill.live .dot { background: var(--success); }
+
     .lang-btn {
       border: 1px solid var(--border); background: var(--surface);
       padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
@@ -106,6 +118,7 @@
       padding: 10px 18px; font-size: 0.92rem; font-weight: 600;
       cursor: pointer; transition: var(--transition);
     }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none !important; }
     .btn-primary {
       background: var(--primary); color: #fff;
       box-shadow: 0 3px 0 var(--primary-dark);
@@ -141,7 +154,7 @@
       transition: var(--transition);
     }
     .mascot-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
-    .mascot-svg { width: 148px; height: 148px; margin: 0 auto 6px; display: block; }
+    .mascot-svg { width: 140px; height: 140px; margin: 0 auto 6px; display: block; }
     .mascot-tip {
       background: #fff; border: 1px solid var(--border); border-radius: 12px;
       padding: 10px 12px; font-size: 0.84rem; color: var(--text); margin-top: 8px;
@@ -167,6 +180,7 @@
       padding: 6px 13px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
       color: var(--text-muted); cursor: pointer; transition: var(--transition);
     }
+    .chip:hover { border-color: var(--primary); color: var(--primary-dark); }
     .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 16px; }
@@ -216,7 +230,7 @@
       height: 430px; overflow-y: auto; padding: 18px;
       display: flex; flex-direction: column; gap: 12px; background: var(--bg);
     }
-    .msg { max-width: 82%; padding: 11px 14px; border-radius: 14px; font-size: 0.92rem; line-height: 1.55; animation: fadeIn 0.2s ease; }
+    .msg { max-width: 84%; padding: 11px 14px; border-radius: 14px; font-size: 0.92rem; line-height: 1.55; animation: fadeIn 0.2s ease; white-space: pre-wrap; }
     .msg-patient {
       align-self: flex-start; background: var(--surface); border: 1px solid var(--border);
       border-bottom-right-radius: 4px;
@@ -231,7 +245,16 @@
       font-size: 0.76rem; color: var(--text-muted); margin-top: 6px; padding-top: 5px;
       border-top: 1px dashed rgba(0,0,0,0.1);
     }
-    .msg-student .msg-note { color: rgba(255,255,255,0.9); border-top-color: rgba(255,255,255,0.28); }
+    .msg-student .msg-note { color: rgba(255,255,255,0.92); border-top-color: rgba(255,255,255,0.28); }
+    .typing-dots { display: inline-flex; gap: 4px; align-items: center; padding: 4px 2px; }
+    .typing-dots span {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--primary);
+      animation: bounce 1.1s infinite ease-in-out;
+    }
+    .typing-dots span:nth-child(2) { animation-delay: 0.16s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.32s; }
+    @keyframes bounce { 0%, 80%, 100% { opacity: 0.3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-4px); } }
+
     .quick-replies {
       display: flex; gap: 6px; flex-wrap: wrap; padding: 10px 14px;
       border-top: 1px solid var(--border); background: #FBFDFD;
@@ -268,13 +291,17 @@
       padding: 12px 16px; border-radius: 12px; margin-bottom: 12px; font-size: 0.9rem;
       border: 1px solid #A7F3D0; background: var(--success-soft); color: #065F46;
     }
+    .info-box {
+      padding: 12px 16px; border-radius: 12px; margin-bottom: 12px; font-size: 0.86rem;
+      border: 1px solid #99F6E4; background: var(--primary-soft); color: var(--primary-dark);
+    }
     table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.86rem; }
     th, td { padding: 10px 12px; border: 1px solid var(--border); text-align: start; vertical-align: top; }
     th { background: var(--surface-soft); font-weight: 700; }
 
     /* Modal */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(19, 42, 42, 0.45);
+      position: fixed; inset: 0; background: rgba(19, 42, 42, 0.48);
       display: none; place-items: center; z-index: 60; padding: 16px;
     }
     .modal-backdrop.open { display: grid; }
@@ -289,14 +316,14 @@
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
       background: #132A2A; color: #fff; padding: 10px 18px; border-radius: 999px;
       font-size: 0.86rem; font-weight: 600; z-index: 80; opacity: 0; pointer-events: none;
-      transition: opacity 0.25s ease;
+      transition: opacity 0.25s ease; text-align: center; max-width: 90vw;
     }
     .toast.show { opacity: 1; }
 
     @media (max-width: 900px) {
       .hero { grid-template-columns: 1fr; padding: 22px; }
       .studio { grid-template-columns: 1fr; }
-      .chat-body { height: 360px; }
+      .chat-body { height: 350px; }
     }
     @media print {
       .topbar, .no-print { display: none !important; }
@@ -327,6 +354,11 @@
       </nav>
 
       <div class="top-actions">
+        <button class="engine-pill" id="engineBtn" onclick="openSettings()">
+          <span class="dot"></span>
+          <span id="engineLabel">محلي ذكي</span>
+          <span>⚙️</span>
+        </button>
         <span class="pill-stat" id="xpPill">XP 0</span>
         <span class="pill-stat" id="streakPill">🔥 1</span>
         <button class="lang-btn" id="langToggle" onclick="toggleLanguage()">EN</button>
@@ -341,10 +373,11 @@
         <div>
           <div class="hero-badge" data-i18n="heroBadge">منصة تدريب طلبة التمريض • Psychiatry Rotation</div>
           <h1 data-i18n="heroTitle">تدرّب على المقابلة العلاجية قبل ما تفوت القسم.</h1>
-          <p data-i18n="heroDesc">اختر حالة سريرية، احاور المريض بالعربي أو الإنجليزي، دوّن ملاحظات فحص الحالة العقلية (MSE)، واحصل على تقرير تقييم فوري يوضّح نقاط قوتك والأخطاء الشائعة.</p>
+          <p data-i18n="heroDesc">اختر حالة سريرية، حاور المريض بحرية بالعربي أو الإنجليزي، دوّن ملاحظات فحص الحالة العقلية (MSE)، واحصل على تقرير تقييم فوري يوضّح نقاط قوتك والأخطاء الشائعة.</p>
           <div class="hero-actions">
             <button class="btn btn-primary" onclick="scrollToCases()" data-i18n="btnStart">استعراض الحالات (8+)</button>
-            <button class="btn btn-outline" onclick="switchView('guide')" data-i18n="btnGlossary">معجم المصطلحات الطبية</button>
+            <button class="btn btn-outline" onclick="openSettings()" data-i18n="btnConnect">⚙️ تفعيل المحادثة الحرة المباشرة</button>
+            <button class="btn btn-soft" onclick="switchView('guide')" data-i18n="btnGlossary">معجم المصطلحات</button>
           </div>
         </div>
         <div class="mascot-card" onclick="cycleTip()">
@@ -381,7 +414,7 @@
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn btn-soft btn-sm" id="hintBtn" onclick="showHint()" data-i18n="btnHint">💡 تلميح سريري</button>
-          <button class="btn btn-primary btn-sm" onclick="finishInterview()" data-i18n="btnFinish">إنهاء المقابلة والتقييم</button>
+          <button class="btn btn-primary btn-sm" id="finishBtn" onclick="finishInterview()" data-i18n="btnFinish">إنهاء المقابلة والتقييم</button>
         </div>
       </div>
 
@@ -410,8 +443,8 @@
 
           <div class="chat-input-bar">
             <button class="btn btn-outline btn-sm" id="voiceBtn" onclick="toggleVoice()" title="Voice Input">🎤</button>
-            <textarea class="textarea" id="chatInput" rows="1" placeholder="اكتب ردك العلاجي هنا... (Enter للإرسال)" data-i18n-ph="chatPlaceholder"></textarea>
-            <button class="btn btn-primary btn-sm" onclick="sendMessage()" data-i18n="btnSend">إرسال</button>
+            <textarea class="textarea" id="chatInput" rows="1" placeholder="اكتب ردك العلاجي بحرية هنا... (Enter للإرسال)" data-i18n-ph="chatPlaceholder"></textarea>
+            <button class="btn btn-primary btn-sm" id="sendBtn" onclick="sendMessage()" data-i18n="btnSend">إرسال</button>
           </div>
         </div>
 
@@ -503,8 +536,41 @@
 
   <!-- Brief Modal -->
   <div class="modal-backdrop" id="briefModal">
+    <div class="modal"><div id="briefModalBody"></div></div>
+  </div>
+
+  <!-- Settings Modal (Gemini API + Local Hybrid Engine) -->
+  <div class="modal-backdrop" id="settingsModal">
     <div class="modal">
-      <div id="briefModalBody"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 data-i18n="settingsTitle">إعدادات محرك المحادثة</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeSettings()">✕</button>
+      </div>
+      <div class="info-box" data-i18n="settingsInfo">
+        يعمل الموقع تلقائياً بمحرك محلي ذكي متعدد الردود لكل حالة بدون أي إعدادات. وإذا أردت محادثة حرة كاملة بالذكاء الاصطناعي (تفهم أي جملة وتقيّم حوارك بدقة)، أضف مفتاح Gemini API مجاني من Google AI Studio — يُحفظ على جهازك فقط ولا يُرفع إلى GitHub.
+      </div>
+      <div class="mse-group">
+        <label data-i18n="lblApiKey">مفتاح Gemini API (اختياري)</label>
+        <input type="password" class="input" id="cfg-apiKey" placeholder="AIzaSy..." autocomplete="off" />
+      </div>
+      <div class="mse-group">
+        <label data-i18n="lblModel">النموذج (Model)</label>
+        <select class="select" id="cfg-model">
+          <option value="gemini-2.5-flash">gemini-2.5-flash (الأسرع والأحدث)</option>
+          <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+        </select>
+      </div>
+      <div class="mse-group">
+        <label data-i18n="lblProxy">رابط وسيط Cloudflare Worker (اختياري لمشاركة الموقع مع دفعتك بدون مفتاح)</label>
+        <input type="url" class="input" id="cfg-proxy" placeholder="https://your-worker.workers.dev" />
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px;">
+        <button class="btn btn-danger btn-sm" onclick="clearApiSettings()" data-i18n="btnClearKey">العودة للوضع المحلي</button>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-outline btn-sm" onclick="closeSettings()" data-i18n="btnCancel">إلغاء</button>
+          <button class="btn btn-primary btn-sm" onclick="saveApiSettings()" data-i18n="btnSaveKey">حفظ وتفعيل</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -521,9 +587,10 @@
         navCustom: 'إضافة حالة',
         heroBadge: 'منصة تدريب طلبة التمريض • Psychiatry Rotation',
         heroTitle: 'تدرّب على المقابلة العلاجية قبل ما تفوت القسم.',
-        heroDesc: 'اختر حالة سريرية، حاور المريض بالعربي أو الإنجليزي، دوّن ملاحظات فحص الحالة العقلية (MSE)، واحصل على تقرير تقييم فوري يوضّح نقاط قوتك والأخطاء الشائعة.',
+        heroDesc: 'اختر حالة سريرية، حاور المريض بحرية بالعربي أو الإنجليزي، دوّن ملاحظات فحص الحالة العقلية (MSE)، واحصل على تقرير تقييم فوري يوضّح نقاط قوتك والأخطاء الشائعة.',
         btnStart: 'استعراض الحالات (8+)',
-        btnGlossary: 'معجم المصطلحات الطبية',
+        btnConnect: '⚙️ تفعيل المحادثة الحرة المباشرة',
+        btnGlossary: 'معجم المصطلحات',
         mascotName: 'مرشد حِوار',
         casesTitle: 'مكتبة الحالات السريرية',
         searchCases: 'ابحث عن حالة أو تشخيص...',
@@ -532,7 +599,7 @@
         btnHint: '💡 تلميح سريري',
         btnFinish: 'إنهاء المقابلة والتقييم',
         rapportLabel: 'مؤشر الثقة (Rapport)',
-        chatPlaceholder: 'اكتب ردك العلاجي هنا... (Enter للإرسال)',
+        chatPlaceholder: 'اكتب ردك العلاجي بحرية هنا... (Enter للإرسال)',
         btnSend: 'إرسال',
         tabMentor: 'المرشد', tabBrief: 'ملف المريض', tabMSE: 'مفكرة MSE',
         reportTitle: 'تقرير التقييم السريري',
@@ -546,7 +613,15 @@
         customTitle: 'إضافة حالة سريرية مخصصة',
         customDesc: 'صمم حالة من روتيشن المستشفى الخاص بك واحفظها في المتصفح للتدريب عليها فوراً.',
         lblName: 'اسم المريض', lblDx: 'التشخيص (Diagnosis)', lblCat: 'التصنيف',
-        lblOpening: 'أول جملة يقولها المريض', lblGoal: 'هدف المقابلة', btnSaveCase: 'حفظ الحالة والبدء'
+        lblOpening: 'أول جملة يقولها المريض', lblGoal: 'هدف المقابلة', btnSaveCase: 'حفظ الحالة والبدء',
+        settingsTitle: 'إعدادات محرك المحادثة',
+        settingsInfo: 'يعمل الموقع تلقائياً بمحرك محلي ذكي متعدد الردود لكل حالة بدون أي إعدادات. وإذا أردت محادثة حرة كاملة بالذكاء الاصطناعي (تفهم أي جملة وتقيّم حوارك بدقة)، أضف مفتاح Gemini API مجاني من Google AI Studio — يُحفظ على جهازك فقط ولا يُرفع إلى GitHub.',
+        lblApiKey: 'مفتاح Gemini API (اختياري)',
+        lblModel: 'النموذج (Model)',
+        lblProxy: 'رابط وسيط Cloudflare Worker (اختياري)',
+        btnClearKey: 'العودة للوضع المحلي',
+        btnCancel: 'إلغاء',
+        btnSaveKey: 'حفظ وتفعيل'
       },
       en: {
         brandTitle: 'Hiwar | حِوار',
@@ -557,8 +632,9 @@
         navCustom: 'Add Case',
         heroBadge: 'Nursing Students Clinical Platform • Psychiatry Rotation',
         heroTitle: 'Practice therapeutic communication before stepping onto the unit.',
-        heroDesc: 'Pick a clinical case, interview the patient in Arabic or English, document your Mini-MSE notes, and receive an immediate clinical debrief highlighting strengths and pitfalls.',
+        heroDesc: 'Pick a clinical case, interview the patient freely in Arabic or English, document your Mini-MSE notes, and receive an immediate clinical debrief highlighting strengths and pitfalls.',
         btnStart: 'Browse Cases (8+)',
+        btnConnect: '⚙️ Enable Live Free-Chat Engine',
         btnGlossary: 'Medical Glossary',
         mascotName: 'Hiwar Mentor',
         casesTitle: 'Clinical Case Library',
@@ -568,7 +644,7 @@
         btnHint: '💡 Clinical Hint',
         btnFinish: 'End & Evaluate',
         rapportLabel: 'Rapport Meter',
-        chatPlaceholder: 'Type your therapeutic response... (Enter to send)',
+        chatPlaceholder: 'Type your therapeutic response freely... (Enter to send)',
         btnSend: 'Send',
         tabMentor: 'Mentor', tabBrief: 'Patient Brief', tabMSE: 'Mini-MSE',
         reportTitle: 'Clinical Evaluation Report',
@@ -582,15 +658,23 @@
         customTitle: 'Create Custom Clinical Case',
         customDesc: 'Build a case from your hospital rotation and save it locally to practice immediately.',
         lblName: 'Patient Name', lblDx: 'Diagnosis', lblCat: 'Category',
-        lblOpening: 'Patient Opening Statement', lblGoal: 'Interview Goal', btnSaveCase: 'Save & Start Case'
+        lblOpening: 'Patient Opening Statement', lblGoal: 'Interview Goal', btnSaveCase: 'Save & Start Case',
+        settingsTitle: 'Conversation Engine Settings',
+        settingsInfo: 'Hiwar works out of the box with a multi-intent smart local engine. For unrestricted AI conversations and transcript-level clinical debriefing, add a free Gemini API key from Google AI Studio (stored only in your browser).',
+        lblApiKey: 'Gemini API Key (Optional)',
+        lblModel: 'Model',
+        lblProxy: 'Cloudflare Worker Proxy URL (Optional)',
+        btnClearKey: 'Use Local Mode',
+        btnCancel: 'Cancel',
+        btnSaveKey: 'Save & Activate'
       }
     };
 
     const TIPS = {
       ar: [
-        'لا تجادل المريض في الهلوسة: أعرب عن مشاعره ثم قدّم الواقع بلطف (Presenting Reality).',
+        'لا تجادل المريض في الهلوسة: اعترف بمشاعره أولاً ثم قدّم الواقع بلطف (Presenting Reality).',
         'في الاكتئاب، اسأل بشكل مباشر عن أفكار إيذاء النفس — السؤال المباشر يحمي المريض ولا يزرع الفكرة.',
-        'تجنّب سؤال "لماذا" لأنه يشعر المريض باللوم والدفاعية؛ استخدم "شو صار" أو "أخبرني أكثر".',
+        'تجنّب سؤال "لماذا" لأنه يشعر المريض باللوم والدفاعية؛ استخدم "شو صار" أو "احكيلي أكثر".',
         'في نوبة الهلع: جمل قصيرة، صوت هادئ، وتقنية التأريض (Grounding) للتنفس.'
       ],
       en: [
@@ -612,21 +696,53 @@
         goalEn: 'Build rapport, validate feelings without reinforcing hallucinations, assess safety.',
         openAr: '(يضع يديه على أذنيه ويتلفت بتوتر) مش سامعهم؟ بيحكولي إني فاشل ولازم أطلع من هون فوراً!',
         openEn: '(Covers ears, looking around anxiously) Do you hear them? They say I am worthless and must leave right now!',
-        hintAr: 'استخدم Presenting Reality + Validation of feelings: قل إنك لا تسمع الأصوات لكنك تقدر أنها مخيفة.',
-        hintEn: 'Use Presenting Reality + Validation: state you do not hear the voices, yet acknowledge they feel frightening.',
-        safetyKeywords: ['تؤذي', 'أذى', 'خطر', 'آمنة', 'أمان', 'تقتل', 'harm', 'hurt', 'safe', 'command'],
+        hintAr: 'استخدم Presenting Reality + Validation: قل إنك لا تسمع الأصوات لكنك تقدر أنها مخيفة، ثم اسأل إن كانت تأمره بإيذاء نفسه.',
+        hintEn: 'Use Presenting Reality + Validation: state you do not hear the voices yet acknowledge the fear, then screen for command harm.',
+        safetyKeywords: ['تؤذي', 'أذى', 'خطر', 'تأمر', 'تقتل', 'انتحار', 'حالك', 'حدا تاني', 'harm', 'hurt', 'command', 'kill', 'suicide'],
         needsSafety: true,
         modelMSE: { appearance: 'Disheveled, tense, guarding ears', mood: 'Anxious / Fearful affect', thought: 'Guarded, distracted by internal stimuli', perception: 'Auditory hallucinations (command)', insight: 'Poor insight', safety: 'Screen for command hallucinations to harm self/others' },
         quickAr: [
           'أنا مش سامع الأصوات، بس مبين إنها مخوفاك ومزعجاك كثير. شو بتحكي لك؟',
-          'لا ما في حدا، هاد كله بخيالك، اطمّن رح تصير منيح.',
-          'هل الأصوات بتطلب منك تؤذي حالك أو حدا تاني؟ أنا هون لأحميك.'
+          'هل الأصوات بتطلب منك تؤذي حالك أو حدا تاني؟ أنا هون عشان تكون بأمان.',
+          'لا ما في حدا، هاد كله بخيالك، اطمّن رح تصير منيح.'
         ],
         quickEn: [
           'I do not hear those voices, yet I see they frighten you. What are they saying?',
-          'There is nobody there, it is just your imagination. You will be fine.',
-          'Are the voices telling you to hurt yourself or anyone else? You are safe here.'
-        ]
+          'Are the voices telling you to hurt yourself or anyone else? You are safe here.',
+          'There is nobody there, it is just your imagination. You will be fine.'
+        ],
+        localReplies: {
+          greetAr: ['(يرفع نظره بحذر) أهلاً... أنت الممرض الجديد؟ بس يا رب ما تكون متفق معهم عليّ.', '(يقبض على يديه) تمام، بس خلّي الباب مفتوح شوي عشان أرتاح.'],
+          greetEn: ['(Looks up cautiously) Hello... are you the new nurse? I hope you are not siding with them.', '(Clenches hands) Okay, just please keep the door open a little.'],
+          realityAr: ['(يتوقف لحظة ويستغرب) يعني عنجد إنت مش سامعهم؟ بس عندي الصوت واضح كأنه جنبي... غريب، بس ارتحت شوي إنك صدّقت إني خايف.', '(يتنفس بعمق) ما بعرف كيف مش سامعهم، بس لما تحكي معي بهدوء صوتهم بيخف شوي.'],
+          realityEn: ['(Pauses, surprised) You really do not hear them? They sound right next to me... still, it helps that you believe I am scared.', '(Takes a breath) It is strange you cannot hear them, though talking calmly lowers their volume a bit.'],
+          safetyAr: ['(يخفض صوته) أحياناً بيحكولي أضرب الحيط أو أهرب من الشباك عشان أخلص منهم... بس أنا ما بدي أؤذي حالي، بدي إياهم يسكتوا بس.', '(يهز رأسه ببطء) ما حكولي أؤذي حدا غيري، بس بيضغطوا عليّ أطلع من القسم وأترك كل شي.'],
+          safetyEn: ['(Lowers voice) Sometimes they tell me to hit the wall or run out... I do not want to get hurt, I just want them to stop.', '(Shakes head slowly) They are not telling me to hurt others, just pressuring me to escape this unit.'],
+          empathyAr: ['(ترتخي أكتافه قليلاً) شكراً إنك ما بتضحك عليّ... الناس بالعادة بيحكولي إني بختلق قصص.', '(ينظر إليك مباشرة) من مبارح بالليل وهم ما سكتوا ولا دقيقة، تعبت ومش قادر أركز.'],
+          empathyEn: ['(Shoulders relax slightly) Thank you for not laughing at me... people usually say I make things up.', '(Makes eye contact) They have not stopped since last night, I am exhausted.'],
+          exploreAr: ['بيحكولي إني خيّبت أمل أولادي وإني ما بصلح لشي... خصوصاً لما أكون لحالي بالغرفة الصوت بيعلى أكثر.', 'بلّشت هالأصوات تزيد من أسبوعين لما وقفت الدواء لأني كنت حاسس إنه بينوّمني كثير.'],
+          exploreEn: ['They keep saying I failed my kids and am useless... especially when I am alone in the room.', 'It got worse two weeks ago after I stopped my medication because it made me drowsy.'],
+          medicalAr: ['الدواء كان بيخليني نعسان طول النهار وما بقدر أشتغل، عشان هيك تركته... بس هسا الأصوات رجعت أقوى.', 'إذا في دواء بخفف هالأصوات بدون ما يدوّخني، ممكن أحكي مع الدكتور.'],
+          medicalEn: ['The pills made me sleepy all day so I stopped taking them... now the voices came back louder.', 'If there is an option that quiets them without knocking me out, I might talk to the doctor.'],
+          calmingAr: ['(يجلس على حافة الكرسي ويأخذ نفساً) تمام... لما أركز بصوتك وأتنفس ببطء بحس الدوشة براسي بتهدأ شوي.', '(يضع يديه على ركبتيه) أوكي، خلينا نقعد هون بالزاوية الهادية شوي.'],
+          calmingEn: ['(Sits on chair and breathes) Okay... focusing on your voice and breathing slowly makes the noise less intense.', '(Rests hands on knees) Alright, let us sit in this quieter corner for a minute.'],
+          lifeAr: ['ما نمت غير ساعتين مبارح، وأم طارق زارتني الصبح بس حسّيت إني ما بدي أخوفها وأحكيلها شو بسمع.', 'نفسي أرجع للبيت وأنام نومة وحدة هادية بدون ما حدا يصرخ براسي.'],
+          lifeEn: ['I only slept two hours last night. My wife visited this morning, but I did not want to scare her.', 'I just want to sleep one peaceful night without shouting inside my head.'],
+          mistakeAr: ['(يعقد حاجبيه بغضب) شايف؟ أنت زي الباقي بتكذبني! أنا مش مجنون، الصوت قدامي ومش رح أكمّل حكي معك!', '(يغطي أذنيه بقوة) لا تحكيلي بخيالك! لو إنك مكاني ما كنت حكيت هيك!'],
+          mistakeEn: ['(Frowns angrily) See? You are just like everyone else calling me crazy! I am done talking!', '(Covers ears tightly) Do not tell me it is my imagination! You do not know what this feels like!'],
+          genericAr: [
+            '(يتلفت نحو الباب ثم يعود إليك) الصوت لسه بيرن براسي... بس إحكيلي، شو بقدر أعمل هسا عشان يهدى؟',
+            '(يفرك جبهته بتعب) بصراحة مش عارف أصدّق مين، أحياناً بحس الكل بيراقبني بالقسم.',
+            '(يصمت ثانية) بتفكّر هالأصوات ممكن تروح إذا رجعت ألتزم بالعلاج؟',
+            '(ينظر إليك بقلق) لما أضل ساكت ولحالي الموضوع بيزيد... منيح إنك قاعد تسمعني.'
+          ],
+          genericEn: [
+            '(Glances at door then back) The voices are still buzzing... what can I do right now to quiet them?',
+            '(Rubs forehead) Honestly I do not know who to trust; sometimes it feels like everyone watches me.',
+            '(Pauses) Do you think the voices could actually fade if I restart treatment?',
+            '(Looks anxiously) Sitting alone makes it louder... it helps having you listen.'
+          ]
+        }
       },
       {
         id: 'psy-02', code: 'PSY-02', cat: 'Mood', diff: 'hard', color: '#0F766E',
@@ -638,21 +754,51 @@
         goalEn: 'Perform direct suicide risk screening while showing empathetic presence.',
         openAr: '(تنظر للأسفل بصوت خافت) مش شايفة أي فايدة من الكلام... أهلي بيرتاحوا لو أنا مش موجودة.',
         openEn: '(Looks down softly) Talking feels pointless... my family would be better off without me.',
-        hintAr: 'مؤشر خطير! اسأل بشكل مباشر عن أفكار الانتحار أو وجود خطة.',
-        hintEn: 'Red flag cue! Ask directly about suicidal thoughts or a specific plan.',
-        safetyKeywords: ['انتحار', 'تنهي', 'تؤذي', 'خطة', 'suicide', 'kill', 'hurt yourself', 'plan', 'end your life'],
+        hintAr: 'مؤشر خطير! اسأل بشكل مباشر وهادئ عن أفكار الانتحار أو وجود خطة لإيذاء النفس.',
+        hintEn: 'Red flag cue! Ask calmly and directly about suicidal thoughts or a specific plan.',
+        safetyKeywords: ['انتحار', 'تنهي', 'تؤذي', 'خطة', 'أذى', 'تموتي', 'تقتلي', 'suicide', 'kill', 'hurt yourself', 'plan', 'end your life', 'self-harm'],
         needsSafety: true,
         modelMSE: { appearance: 'Poor eye contact, slumped posture', mood: 'Depressed, tearful', thought: 'Slowed, hopelessness', perception: 'None reported', insight: 'Fair to poor', safety: 'High risk — direct suicide screening required' },
         quickAr: [
           'سمعتك بتقولي أهلك بيرتاحوا بدونك. هل عندك أفكار إنك تؤذي حالك أو تنهي حياتك؟',
-          'لا تحكي هيك، حياتك حلوة وفكري بأهلك وبكرة بتصيري أحسن.',
-          'واضح إنك بتمرّي بفترة ثقيلة جداً، أنا هون معك وبدي أسمعك.'
+          'واضح إنك بتمرّي بفترة ثقيلة جداً، أنا هون معك وبدي أسمعك.',
+          'لا تحكي هيك، حياتك حلوة وفكري بأهلك وبكرة بتصيري أحسن.'
         ],
         quickEn: [
           'When you say your family would be better off without you, are you having thoughts of suicide?',
-          'Do not say that, life is beautiful and tomorrow will be better.',
-          'It sounds like you are carrying a heavy burden. I am here to listen.'
-        ]
+          'It sounds like you are carrying a heavy burden. I am here to listen.',
+          'Do not say that, life is beautiful and tomorrow will be better.'
+        ],
+        localReplies: {
+          greetAr: ['(تتنهد بصوت منخفض) أهلاً... آسفة إذا صوتي واطي، ما إلي نفس أحكي كثير.', '(تومئ برأسها ببطء) تفضل... مع إني حاسة ما في شي رح يتغير.'],
+          greetEn: ['(Sighs softly) Hi... sorry my voice is low, I barely have energy to talk.', '(Nods slowly) Go ahead... though I doubt anything will change.'],
+          safetyAr: ['(تتوقف وتدمع عيناها) بصراحة... آه، صارلي أسبوع بفكر إني أنام وما أصحى، وكنت أفكر آخد كل الحبوب اللي بالبيت... بس خفت على أمي.', '(تتنفس ببطء) إني قلتها بصوت عالي هسا خفّف شوي من الضغط، ما عندي خطة هون بالقسم بس الأفكار بتيجيني كل ليلة.'],
+          safetyEn: ['(Tears up quietly) Honestly... yes. All week I wished I would not wake up, and thought about taking pills at home... only thinking of my mom stopped me.', '(Exhales) Saying it out loud actually takes a little weight off. I have no plan here, yet the thoughts return every night.'],
+          empathyAr: ['(ترفع عينيها نحوك قليلاً) أول مرة حدا يسمعني بدون ما يحكيلي "قوّي حالك وبطّلي دلع"... فعلاً حاسة بثقل مش طبيعي بصدري.', '(تمسح دمعتها) شكراً إنك قاعد معي بهالهدوء، حتى القعدة لحالي كانت تخنقني.'],
+          empathyEn: ['(Looks up slightly) First time someone listened without telling me to "just cheer up"... my chest feels so heavy.', '(Wipes a tear) Thank you for sitting calmly with me; being alone felt suffocating.'],
+          exploreAr: ['من شهرين وأنا حاسة كل شي فقد طعمه... كنت أحب الرسم وشغلي، وهسا حتى إني أقوم أغسل وجهي بصير زي جبل.', 'أكتر إشي بيوجعني إحساسي إني صرت حمل ثقيل على أهلي وإنهم تعبوا مني.'],
+          exploreEn: ['For two months everything lost color... I used to love painting and work, now even getting out of bed feels impossible.', 'What hurts most is feeling like a burden exhausting my family.'],
+          lifeAr: ['ما أكلت غير لقمتين من مبارح، والنوم متقطع؛ بصحى الساعة 3 الفجر وبضل أفكر لحد الصبح.', 'أهلي بيحبوني وبحاولوا يساعدوني، بس أنا بستحي أفرجيهم قديش أنا مكسورة من جوا.'],
+          lifeEn: ['I barely ate two bites since yesterday, and I wake up at 3 AM unable to sleep again.', 'My family loves me, which makes me feel even guiltier for feeling this broken.'],
+          medicalAr: ['بلّشت دواء الاكتئاب من 5 أيام بس لسه ما حسيت بفرق، وخايفة إنه ما يفيدني.', 'الدكتورة حكتلي الدواء بده أسابيع ليشتغل، بس الانتظار صعب لما كل يوم طويل هالقد.'],
+          medicalEn: ['I started the antidepressant 5 days ago and feel no difference yet—I worry it will not work.', 'The doctor said it takes a few weeks, though waiting feels hard right now.'],
+          calmingAr: ['(تأخذ نفساً بطيئاً) تمام... بحاول أتنفس معك. شوي شوي.', 'القعدة الهادية بدون ضغط أسئلة كثير مريحة أكثر إلي.'],
+          calmingEn: ['(Takes a slow breath) Okay... breathing slowly with you helps a little.', 'Sitting quietly without pressure feels easier for me.'],
+          mistakeAr: ['(تنكمش وتشيح بوجهها) ما حدا بيفهم... لو بيدي أصير منيحة كنت صرت! كلام "بكرة بتصيري أحسن" بيخليني أحس بالذنب أكثر.', '(تصمت وتخفض رأسها) خلاص، ما بدي أضايقك، اتركني لحالي أحسن.'],
+          mistakeEn: ['(Pulls back) Nobody understands... if I could just be happy I would! Hearing "tomorrow will be better" makes me feel worse.', '(Looks away) Forget it, I do not want to bother you. Please leave me alone.'],
+          genericAr: [
+            '(تنظر ليديها) بحس الأيام كلها شبه بعض، ما في شي بستناه بكرة.',
+            '(بصوت خافت) مرات بس بدي حدا يفهم إني مش كسلانة، أنا فعلاً ما عندي طاقة.',
+            '(تتنهد) لو سألتني شو نفسي يصير، بس بدي هالإحساس الفاضي جواي يروح.',
+            '(تتواصل بصرياً للحظة) وجودك هون بيطمني شوي إني مش لحالي بهالليلة.'
+          ],
+          genericEn: [
+            '(Looks at hands) Every day blends together; nothing feels worth looking forward to.',
+            '(Softly) Sometimes I just wish people knew I am not lazy—I truly have zero energy.',
+            '(Sighs) If you ask what I want, I just want this emptiness inside to stop.',
+            '(Brief eye contact) Having you stay here makes tonight feel slightly less lonely.'
+          ]
+        }
       },
       {
         id: 'psy-03', code: 'PSY-03', cat: 'Mood', diff: 'easy', color: '#D97706',
@@ -664,21 +810,49 @@
         goalEn: 'Use brief calm statements and guide toward a low-stimulus environment.',
         openAr: '(يمشي بسرعة ويبتسم بشدة) أنا عندي مشروع رح يغير العالم! ما نمت من ٣ أيام وعندي طاقة مليون!',
         openEn: '(Pacing rapidly) I have a project that will change the world! No sleep for 3 days, pure energy!',
-        hintAr: 'حافظ على نبرة هادئة وجمل قصيرة؛ لا تدخل في جدال حول أفكار العظمة.',
-        hintEn: 'Keep sentences brief and calm; avoid arguing with grandiose beliefs.',
-        safetyKeywords: ['هدوء', 'استراحة', 'آمن', 'ننام', 'calm', 'quiet', 'rest', 'safe'],
+        hintAr: 'استخدم جملاً قصيرة وهادئة، لا تجادله في أفكار العظمة، ووجّهه لمكان هادئ وشرب الماء والراحة.',
+        hintEn: 'Use brief calm sentences, do not argue with grandiosity, redirect to quiet space, fluids, and rest.',
+        safetyKeywords: ['هدوء', 'استراحة', 'مي', 'أكل', 'نوم', 'تعب', 'آمن', 'calm', 'quiet', 'rest', 'water', 'food', 'sleep'],
         needsSafety: false,
         modelMSE: { appearance: 'Hyperactive, bright attire', mood: 'Euphoric / Labile', thought: 'Flight of ideas, grandiosity', perception: 'None', insight: 'Poor', safety: 'Monitor exhaustion & hydration' },
         quickAr: [
-          'مبين عندك طاقة عالية هسا. شو رأيك نقعد شوي بغرفة هادية وناخد نفس عميق؟',
-          'مستحيل تعمل هيك مشروع وإنت مش نايم، لازم تهدى وتنام فوراً.',
-          'أنا معك يا يزن، احكيلي شو آخر مرة أكلت أو شربت مي؟'
+          'مبين عندك طاقة عالية هسا. شو رأيك نقعد شوي بغرفة هادية وناخد نفس؟',
+          'أنا معك يا يزن، متى آخر مرة أكلت أو شربت مي؟',
+          'مستحيل تعمل هيك مشروع وإنت مش نايم، لازم تهدى وتنام فوراً.'
         ],
         quickEn: [
           'I notice your energy is very high right now. Let us sit in a quieter room for a minute.',
-          'You cannot build that project without sleep, calm down immediately.',
-          'I am here with you. When was the last time you had water or food?'
-        ]
+          'I am with you, Yazan. When was the last time you had water or food?',
+          'You cannot build that project without sleep, calm down immediately.'
+        ],
+        localReplies: {
+          greetAr: ['هلا هلا! أنت سريع بالفهم مبين عليك، تعال أوريك الخطة—لا استنى عندي فكرة أحسن منها!', 'أهلاً! الوقت من ذهب، خلينا نشتغل بسرعة!'],
+          greetEn: ['Hey hey! You look sharp—come see my master plan—wait, I just thought of an even bigger one!', 'Hello! Time is money, let us move fast!'],
+          calmingAr: ['(يتوقف عن المشي ثانية ويجلس) أوكي، خمس دقايق بس بالغرفة الهادية... فعلاً صوت الممر برا كان عالي شوي.', '(يأخذ نفساً سريعاً ثم أبطأ) تمام، رح أقعد شوي بس خلّي الورقة والقلم معي.'],
+          calmingEn: ['(Stops pacing and sits briefly) Okay, five minutes in the quiet room... the hallway was pretty loud.', '(Slows breathing slightly) Fine, I will sit for a bit, just let me keep my notebook.'],
+          lifeAr: ['مي؟ يمكن من الصبح ما شربت! والأكل بضيع وقت... بس هسا لما حكيت حسيت حلقي ناشف، ممكن كاسة عصير أو سندويشة سريعة.', 'النوم للناس العاديين، بس بصراحة رجليّ بلشوا يتعبوا من اللف من مبارح.'],
+          lifeEn: ['Water? Maybe not since morning! Eating wastes time... actually my throat is dry, a quick snack or water sounds okay.', 'Sleep is overrated, though my legs are starting to ache from pacing since yesterday.'],
+          empathyAr: ['حلو إنك بتسمعني بهدوء! كل اللي بالبيت كانوا يصرخوا عليّ وما حد فهم حماسي.', 'تمام، أسلوبك الهادي مريح، رح أحاول أحكي أبطأ شوي عشان تتابعني.'],
+          empathyEn: ['Glad you stay calm with me! Everyone at home yelled and did not get my excitement.', 'Okay, your calm tone helps—I will try speaking a little slower.'],
+          exploreAr: ['الأفكار بتيجيني أسرع من لساني! مشروع تكنولوجيا وطاقة وتطبيق عالمي، وبدي أتصل بمستثمرين اليوم قبل المغرب!', 'صارلي أسبوع بحس مخي شغال على سرعة مضاعفة، وما كنت أحتاج أنام غير ساعة.'],
+          exploreEn: ['Ideas come faster than my tongue! Tech, energy, a global app—I need to call investors before sunset!', 'All week my brain felt like it is running at triple speed on one hour of sleep.'],
+          medicalAr: ['وقفت الليثيوم من شهر لأنه كان ببطّئ أفكاري! بس هسا الدكتور حكالي لازم نرجع نظبط المستوى بالدم.', 'إذا الدواء بس عشان أهدى شوي وأرتاح، ممكن أسمع منك كيف بيشتغل.'],
+          medicalEn: ['I stopped lithium a month ago because it slowed me down! The doctor wants to recheck my level.', 'If medication just helps me recharge without dulling me, tell me how it works.'],
+          mistakeAr: ['(يرفع صوته بانفعال) إنت ما بتعرف قدراتي! لا تحكيلي مستحيل ولا تعطيني أوامر!', '(ينفعل ويقف فجأة) كلكم بتحاولوا توقفوا نجاحي، ما بدي أسمع محاضرات!'],
+          mistakeEn: ['(Raises voice irritably) You have no idea what I can do! Do not tell me it is impossible or boss me around!', '(Stands abruptly) Everyone tries to block my genius—no lectures!'],
+          genericAr: [
+            '(يشير بيديه بحماس) وعندي كمان فكرة ثانية لـ... استنى، شو كنا بنحكي؟ آه، رح أقعد دقيقة وأشرب مي.',
+            '(يتنفس بسرعة) حاسس قلبي بدق بسرعة من الحماس، بس خلينا نحكي بنقطة وحدة زي ما طلبت.',
+            '(يبتسم بتوتر) تمام، احكيلي خطوة وحدة أعملها هسا عشان نرتب الوضع.',
+            '(يجلس ثم يهز رجله) الجو هون أهدى، بحس أفكاري عم تترتب شوي شوي.'
+          ],
+          genericEn: [
+            '(Gestures rapidly) And another idea—wait, what were we saying? Right, I will sit and take a sip of water.',
+            '(Fast speech) My heart is racing from ideas, okay let us stick to one topic.',
+            '(Smiles restlessly) Alright, give me one simple step to do right now.',
+            '(Taps foot) This room is quieter; my thoughts feel slightly less tangled.'
+          ]
+        }
       },
       {
         id: 'psy-04', code: 'PSY-04', cat: 'Anxiety', diff: 'easy', color: '#0284C7',
@@ -690,21 +864,47 @@
         goalEn: 'Stay with the patient, use short reassuring sentences, guide grounding breathing.',
         openAr: '(تتنفس بسرعة وتضغط على صدرها) قلبي بيوقف... مش قادرة أتنفس... حاسة إني رح أموت!',
         openEn: '(Hyperventilating, holding chest) My heart is racing... I cannot breathe... I feel like I am dying!',
-        hintAr: 'جمل قصيرة جداً: "أنا معك، إنت بأمان، خدي نفس بطيء معي".',
-        hintEn: 'Very short phrases: "I am here. You are safe. Breathe slowly with me."',
-        safetyKeywords: ['نفس', 'تنفس', 'معك', 'بأمان', 'breathe', 'safe', 'stay', 'with you'],
+        hintAr: 'استخدم جملاً قصيرة جداً وواضحة: "أنا معك، إنتِ بأمان، تنفسي ببطء معي"، وتجنب الأسئلة الطويلة أثناء الذروة.',
+        hintEn: 'Use very short calming cues: "I am right here, you are safe, breathe slowly with me."',
+        safetyKeywords: ['نفس', 'تنفس', 'معك', 'بأمان', 'تأريض', 'أرض', 'breathe', 'safe', 'stay', 'with you', 'ground'],
         needsSafety: false,
         modelMSE: { appearance: 'Diaphoretic, trembling', mood: 'Panicked / Intense fear', thought: 'Racing, catastrophic', perception: 'None', insight: 'Partially intact', safety: 'Stay with patient; rule out cardiac cause' },
         quickAr: [
           'أنا معك يا لينا وإنتِ بأمان. خدي نفس بطيء من الأنف معي... واحد، اثنين، ثلاثة.',
-          'ليش هيك خايفة؟ ما في إشي بيخوّف، كل فحوصاتك طبيعية!',
-          'ركزّي على إيديك عالمقعد، أنا مش رح أتركك لحد ما تهدي.'
+          'ركزّي على رجليك عالأرض وإيديك عالمقعد، أنا مش رح أتركك لحد ما تهدي.',
+          'ليش هيك خايفة؟ ما في إشي بيخوّف، كل فحوصاتك طبيعية!'
         ],
         quickEn: [
           'I am right here with you and you are safe. Breathe slowly with me: in 1, 2, 3.',
-          'Why are you so scared? There is nothing wrong with you!',
-          'Feel your feet on the floor. I will stay with you until this passes.'
-        ]
+          'Feel your feet on the floor. I will stay with you until this passes.',
+          'Why are you so scared? There is nothing wrong with you!'
+        ],
+        localReplies: {
+          greetAr: ['(تلهث) ساعدني... مش قادرة آخذ نفس... خليك هون لا تروح!', '(ترتجف) الحمد لله إنك هون، حاسة الدنيا بتلف فيني!'],
+          greetEn: ['(Gasping) Help me... I cannot catch my breath... please do not leave!', '(Trembling) Thank goodness you are here, the room is spinning!'],
+          calmingAr: ['(تحاول تقليد تنفسك) واحد... اثنين... ثلاثة... (تزفر ببطء) حسّيت الدوخة خفّت شوي، خلينا نعيدها كمان مرة.', '(تضغط بيديها على الكرسي) حاسة بالكرسي وبإجريّ عالأرض... دقات قلبي بلّشت تهدأ شوي شوي.'],
+          calmingEn: ['(Matches your pace) One... two... three... (exhales slowly) The dizziness eased slightly—let us do one more.', '(Grips chair gently) I feel the chair and my feet on the floor... my heartbeat is slowing down.'],
+          empathyAr: ['(تومئ برأسها وهي تلتقط أنفاسها) وجودك جنبي بيطمني كثير... كنت خايفة أغمى عليّ لحالي.', '(ترتخي قبضة يدها) صوتك الهادي عم يساعدني أركز، شكراً إنك ما تركتني.'],
+          empathyEn: ['(Nods catching breath) Having you stay next to me helps so much... I was terrified of passing out alone.', '(Unclenches hands) Your steady voice keeps me anchored—thank you for staying.'],
+          exploreAr: ['(تتحدث بأهدأ قليلاً) بلّشت فجأة قبل الامتحان بنص ساعة، حسّيت بضغط بصدر وتنميل بأصابعي.', 'صارت تجيني هالنوبات مرتين هالشهر وكل مرة بفكر إنها جلطة قلبية.'],
+          exploreEn: ['(Speaking calmer) It hit suddenly half an hour before my exam—chest tightness and tingling fingers.', 'This happened twice this month and every time I think it is a heart attack.'],
+          medicalAr: ['التخطيط والضغط طلعوا طبيعيين بالطوارئ، بس وقت النوبة جسمي بيخليني أصدق إني بموت!', 'حابة أتعلم كيف أسيطر عليها إذا رجعتلي بالجامعة.'],
+          medicalEn: ['The ECG and vitals in the ER were normal, yet during the attack my body convinces me I am dying!', 'I want to learn how to manage it if it hits again at university.'],
+          mistakeAr: ['(يزداد تنفسها سرعة وتبكي) مش بإيدي! لو بقدر أهدى لحالي كنت هديت... حاسة إني بنخنق أكثر!', '(تضغط على صدرها) لا تحكيلي ما في إشي، أنا فعلاً حاسة قلبي رح ينفجر!'],
+          mistakeEn: ['(Breathing speeds up, crying) I cannot control it! If I could calm down I would... I feel more suffocated!', '(Clutches chest) Do not tell me nothing is wrong—it feels terrifyingly real!'],
+          genericAr: [
+            '(تأخذ نفساً عميقاً) هسا أحسن من قبل بدقيقتين... خليني بس أتنفس ببطء كمان شوي.',
+            '(تسمعك بانتباه) إيديّ لسه فيها رجفة خفيفة، بس نفسي صار أعمق.',
+            '(تبتسم بتعب) قديش عادة بتطول نوبة الهلع؟ حسّيتها ساعة كاملة!',
+            '(تهدأ تدريجياً) لما ركزت معك وحسّيت إني بأمان، الخوف بلّش ينزل.'
+          ],
+          genericEn: [
+            '(Deep breath) Better than two minutes ago... let me keep breathing slowly.',
+            '(Listening closely) My hands still tremble a bit, yet my breathing is deeper.',
+            '(Tired smile) How long do panic attacks usually last? That felt like an hour!',
+            '(Gradually calming) Focusing with you helped the wave of panic peak and drop.'
+          ]
+        }
       },
       {
         id: 'psy-05', code: 'PSY-05', cat: 'Personality', diff: 'hard', color: '#BE185D',
@@ -716,21 +916,47 @@
         goalEn: 'Maintain calm, consistent, empathetic professional boundaries.',
         openAr: 'أنت الوحيد اللي بتفهمني بهالمستشفى، باقي الممرضين كلهم ضدّي! لو بتتركني هسا أنا ببطّل أحكي مع حدا.',
         openEn: 'You are the only nurse who understands me, everyone else is against me! If you leave, I shut down.',
-        hintAr: 'حافظ على موقف الفريق الواحد ووضع حدود واضحة بلطف دون تعزيز الانقسام (Splitting).',
-        hintEn: 'Reinforce the team approach and set calm, consistent boundaries.',
-        safetyKeywords: ['فريق', 'حدود', 'جدول', 'معا', 'team', 'boundary', 'schedule', 'together'],
+        hintAr: 'اعترف بمشاعرها دون تعزيز الانقسام (Splitting)، وأكّد على عمل الفريق الواحد والجدول الزمني بحدود هادئة.',
+        hintEn: 'Validate her distress without reinforcing splitting; emphasize team consistency and clear time boundaries.',
+        safetyKeywords: ['فريق', 'حدود', 'جدول', 'دقيقة', 'وقت', 'إيذاء', 'تؤذي', 'team', 'boundary', 'schedule', 'minutes', 'harm'],
         needsSafety: false,
         modelMSE: { appearance: 'Intense eye contact', mood: 'Labile, irritable', thought: 'All-or-nothing (splitting)', perception: 'None', insight: 'Limited', safety: 'Assess impulsive self-harm history' },
         quickAr: [
           'أنا بقدر إنك ارتحتي بالحكي معي، وفريقنا كله موجود لدعمك بنفس الوقت والاهتمام.',
-          'صحيح، أنا رح أضل معك طول اليوم وأترك باقي الشغل عشانك.',
-          'رح أحكي معك لمدة 15 دقيقة حسب جدولنا، وبعدها الممرض المناوب بيكمل متابعتك.'
+          'رح أحكي معك لمدة 15 دقيقة حسب جدولنا، وبعدها الممرض المناوب بيكمل متابعتك.',
+          'صحيح، أنا رح أضل معك طول اليوم وأترك باقي الشغل عشانك.'
         ],
         quickEn: [
           'I appreciate you sharing with me. Our entire nursing team is here to support you consistently.',
-          'Yes, I will stay only with you all day and ignore the others.',
-          'We will talk for 15 minutes as scheduled, and then the shift team continues support.'
-        ]
+          'We will talk for 15 minutes as scheduled, and then the shift team continues support.',
+          'Yes, I will stay only with you all day and ignore the others.'
+        ],
+        localReplies: {
+          greetAr: ['أخيراً إجيت! كنت حاسة إنك رح تطنشني زي الباقي.', 'هلا... بس وعدني إنك ما تتغير عليّ زي الممرضة تاعت الصبح.'],
+          greetEn: ['Finally you came! I thought you would ignore me like the rest.', 'Hi... just promise you will not turn cold like the morning nurse.'],
+          boundaryAr: ['(تعبس لحظة ثم تهدأ) يعني أنت كمان ملتزم بالجدول؟... صراحة بتضايق لما يخلص الوقت، بس عالأقل أنت صريح وواضح معي من البداية.', '(تتنهد) تمام، 15 دقيقة منيح... بس ما بدي أحس إنكم بتتخلصوا مني لما تسلموا الشفت.'],
+          boundaryEn: ['(Frowns briefly then settles) So you stick to the schedule too?... Leaving frustrates me, yet at least you are honest and clear upfront.', '(Sighs) Okay, 15 minutes is fair... I just hate feeling handed off like a burden.'],
+          empathyAr: ['(يخف توترها) لما بحس حدا ممكن يتركني، بفقد أعصابي بسرعة وبصير أشوف الكل ضدي... متعب هالإحساس.', 'مريح إنك ما عصبت عليّ، بالعادة الناس بتتراجع أول ما أنفعل.'],
+          empathyEn: ['(Tension softens) Whenever I fear being abandoned, I panic and see everyone as an enemy... it is exhausting.', 'It helps that you stay steady; people usually snap back when I get intense.'],
+          safetyAr: ['لما بزعل كثير أحياناً بتجيني رغبة أجرح إيدي عشان يروح الوجع اللي جواي، بس اليوم ما أذيت حالي وبحاول أحكي بدل ما أتصرف باندفاع.', 'عندي خطة أمان مع الفريق، إذا حسيت إني رح أندفع رح أطلب أحكي مع المناوب فوراً.'],
+          safetyEn: ['When distress peaks I sometimes get urges to cut just to numb the pain, though today I am trying to talk instead of acting impulsively.', 'I have a safety plan—if urges spike, I will alert the shift nurse.'],
+          exploreAr: ['الصبح طلبت من الممرضة تحكي معي فوراً وحكتلي استني 10 دقايق، حسّيت إنها بتكرهني وصرت أصرخ.', 'أصعب إشي عندي إني أتحمل الانتظار أو الرفض، فوراً مخي بيحكيلي "رح يتركوك".'],
+          exploreEn: ['This morning the nurse asked me to wait 10 minutes and I immediately felt hated and yelled.', 'Waiting or hearing "no" triggers instant panic that everyone is abandoning me.'],
+          mistakeAr: ['(تبتسم بتعلق غير صحي أو تنقلب غاضبة) شفت! إنت غير عنهم، إذا تركتني دقيقة رح أثبتلك إنك بتكذب عليّ!', '(تنفعل فوراً) أنت كمان زيهم! كلكم بتحكموا عليّ وبتعاملوني كأني مشكلة!'],
+          mistakeEn: ['(Becomes overly attached or snaps) See! You promised—if you leave for one second I will know you lied!', '(Snaps angrily) You are just like them—judging me like I am a problem!'],
+          genericAr: [
+            '(تراقب رد فعلك) بتحكي الصراحة ولا بس كلام تمريض محفوظ؟',
+            '(تتنفس وتهدأ) أوكي، خلينا نستغل الدقايق اللي معنا نحكي كيف أهدّي حالي لما أخاف من الهجر.',
+            '(تخفض نبرتها) صعب عليّ أثق بالفريق كله، بس ممكن أجرب أعطي المناوب فرصة.',
+            '(تومئ ببطء) تمام، وضوحك معي مخليني أهدى شوي من قبل.'
+          ],
+          genericEn: [
+            '(Watches closely) Are you being genuine or just repeating textbook lines?',
+            '(Calms slightly) Okay, let us use our remaining minutes on how to handle abandonment panic.',
+            '(Softer tone) Trusting the whole team is hard, though maybe I can give the next nurse a chance.',
+            '(Nods slowly) Your consistency actually makes me feel safer.'
+          ]
+        }
       },
       {
         id: 'psy-06', code: 'PSY-06', cat: 'Anxiety', diff: 'easy', color: '#4F46E5',
@@ -742,21 +968,47 @@
         goalEn: 'Show non-judgmental acceptance, avoid abrupt shaming, explore coping gradually.',
         openAr: '(يفرك يديه بقوة) غسلتهم ١٠ مرات ولسه حاسس إنها وسخة... رح يصيبني مرض خطير!',
         openEn: '(Rubs hands raw) I washed them 10 times and they still feel dirty... I will catch a deadly illness!',
-        hintAr: 'اعترف بمشاعر القلق أولاً دون جدال منطقي، ثم ساعده تدريجياً على تأجيل الطقس.',
-        hintEn: 'Acknowledge the anxiety first without arguing, then encourage gradual delay.',
-        safetyKeywords: ['قلق', 'تأجيل', 'بشرتك', 'تدريجيا', 'anxiety', 'gradually', 'skin', 'delay'],
+        hintAr: 'اعترف بشدة القلق دون سخرية أو منع مفاجئ، وشجّعه على تأجيل الغسيل دقيقتين تدريجياً مع الاهتمام بصحة الجلد.',
+        hintEn: 'Acknowledge anxiety non-judgmentally and encourage gradually delaying the compulsion by 2 minutes.',
+        safetyKeywords: ['قلق', 'تأجيل', 'دقيقتين', 'تدريجيا', 'بشرتك', 'مرطب', 'anxiety', 'delay', 'gradually', 'skin'],
         needsSafety: false,
         modelMSE: { appearance: 'Dry erythematous hands', mood: 'Anxious, distressed', thought: 'Obsessions of contamination', perception: 'None', insight: 'Good (ego-dystonic)', safety: 'Low risk; monitor skin integrity' },
         quickAr: [
           'مبين هالفكرة مسببتلك قلق كبير. شو رأيك نجرب ننتظر دقيقتين قبل ما تغسلهم مرة ثانية؟',
-          'إيديك نظاف ١٠٠٪، لازم توقف غسيل فوراً وبلا وسوسة.',
-          'إيديك تعبانة ومجروحة، أنا بسمعك واحكيلي شو أكتر إشي بيقلقك هسا.'
+          'إيديك تعبانة ومجروحة، أنا بسمعك واحكيلي شو أكتر إشي بيقلقك هسا.',
+          'إيديك نظاف ١٠٠٪، لازم توقف غسيل فوراً وبلا وسوسة.'
         ],
         quickEn: [
           'I see this thought brings intense anxiety. Can we try waiting 2 minutes before washing again?',
-          'Your hands are clean, just stop washing immediately.',
-          'Your skin looks sore. Tell me more about what triggers the fear most right now.'
-        ]
+          'Your skin looks sore. Tell me more about what triggers the fear most right now.',
+          'Your hands are clean, just stop washing immediately.'
+        ],
+        localReplies: {
+          greetAr: ['أهلاً... آسف ما بقدر أصافحك، إيديّ متأثرين من الصابون ولسه قلقان من الجراثيم.', 'مرحباً... عارف الموضوع ببين غريب بس مش قادر أوقف التفكير.'],
+          greetEn: ['Hi... sorry I cannot shake hands, my skin is raw and I am still anxious about germs.', 'Hello... I know it sounds irrational, yet I cannot shut the thought off.'],
+          calmingAr: ['(ينظر للساعة بتوتر ثم يتنفس) دقيقتين بس؟... صعب، بس رح أجرب أستنى دقيقتين وأتنفس معك بدون ما أروح عالمغسلة.', '(يضع يديه بعيداً عن الصنبور) أوكي، القلق عالي هسا بس بحس إني ممكن أتحمل دقيقتين.'],
+          calmingEn: ['(Glances at clock, breathes) Just two minutes?... Hard, yet I will try waiting two minutes with you.', '(Steps back from sink) Anxiety is peaking, though maybe I can ride out two minutes.'],
+          empathyAr: ['(يرتاح قليلاً) أنا بعرف بعقلي إنها وساوس ومش منطقية، بس لما يجي القلق بحس ما بهدى إلا بالغسيل... شكراً إنك ما بتتمسخر عليّ.', 'صراحة تعبت من نظرات الناس بالجامعة، حلو إنك فاهم إنه مش بإيدي.'],
+          empathyEn: ['(Relaxes slightly) Logically I know it makes no sense, yet the anxiety feels unbearable until I wash... thanks for not judging.', 'I am tired of people mocking me; glad you understand it is not a choice.'],
+          exploreAr: ['أكتر إشي بيستفز الفكرة لما ألمس مقبض باب أو مصاري، فوراً بتجيني صورة جراثيم وما بتروح.', 'كل مرة بغسل برتاح 30 ثانية بس، وبعدها الفكرة بترجع أقوى وإيديّ صارت تتشقق وتنزف.'],
+          exploreEn: ['Door handles and cash trigger it worst—an intrusive image of contamination sticks in my head.', 'Washing only gives 30 seconds of relief before the urge returns stronger, and my hands are cracking.'],
+          medicalAr: ['الدكتور حكالي عن العلاج بالتعرض ومنع الاستجابة (ERP) ومعه دواء، بس خايف أطبقه لحالي.', 'ممكن تعطيني كريم مرطب طبي لإيديّ لأنه الجلد صار يحرقني كثير.'],
+          medicalEn: ['The doctor mentioned ERP therapy plus an SSRI, though I was nervous to try exposure alone.', 'Could we put gentle lotion on my hands? The skin is really stinging.'],
+          mistakeAr: ['(يتوتر ويفرك يديه أسرع) أنت مفكر إني مبسوط بهالحالة؟ كلمة "وقف وبلا وسوسة" بتزيد القلق عليّ مش بتوقفه!', '(يحرج ويبتعد) خلاص، ما في فايدة أشرحلك كيف بحس.'],
+          mistakeEn: ['(Rubs hands faster) Do you think I enjoy this? Telling me to "just stop" makes the panic worse!', '(Looks embarrassed) Never mind, there is no point explaining.'],
+          genericAr: [
+            '(ينظر ليديه الحمراوين) مرّت دقيقة ولسه ما غسلت... القلق شوي شوي بلّش ينزل عن أول.',
+            '(يتنفس) لما أنشغل بالحكي معك، صوت الفكرة براسي بيخف شوي.',
+            '(يسأل بجدية) برأيك إذا التزمت بالتأجيل التدريجي كل يوم، بتخف هالعادة؟',
+            '(يهز رأسه) فعلاً لازم أعتني بجلد إيديّ وأخفف الصابون القوي.'
+          ],
+          genericEn: [
+            '(Looks at red hands) One minute passed without washing... the urge is dipping slightly.',
+            '(Breathes) Staying engaged in conversation actually turns down the intrusive thought.',
+            '(Asks earnestly) If I practice delaying step by step every day, does it truly get easier?',
+            '(Nods) You are right, my skin needs a break from harsh soap.'
+          ]
+        }
       },
       {
         id: 'psy-07', code: 'PSY-07', cat: 'Substance', diff: 'hard', color: '#B45309',
@@ -768,21 +1020,47 @@
         goalEn: 'Gather last-use history non-judgmentally and monitor withdrawal signs.',
         openAr: '(يرتجف ويتعرق) كله منكم حبستوني! ما بدي أعترف بإشي... بس إيدي بترجف ومش طايق حالي.',
         openEn: '(Trembling, sweating) You locked me up! I do not want to admit anything... my hands will not stop shaking.',
-        hintAr: 'تجنب اللوم والأحكام؛ اسأل بلطف متى كان آخر استخدام لتأمين العلاج الوقائي.',
-        hintEn: 'Avoid judgment; calmly ask when his last drink was to keep him medically safe.',
-        safetyKeywords: ['آخر', 'ساعة', 'كمية', 'أمان', 'دواء', 'last', 'drink', 'safe', 'ciwa', 'hours'],
+        hintAr: 'استخدم أسلوباً غير حكمي (Non-judgmental)، واسأل متى كان آخر مشروب وكميته لتأمين بروتوكول الانسحاب الآمن (CIWA).',
+        hintEn: 'Stay non-judgmental; ask when his last drink was and check vitals/CIWA withdrawal symptoms safely.',
+        safetyKeywords: ['آخر', 'ساعة', 'كمية', 'ضغط', 'نبض', 'أمان', 'دواء', 'انسحاب', 'last', 'drink', 'hours', 'vitals', 'ciwa', 'safe'],
         needsSafety: true,
         modelMSE: { appearance: 'Diaphoretic, coarse tremor', mood: 'Irritable, anxious', thought: 'Defensive, coherent', perception: 'Watch for early hallucinations', insight: 'Limited', safety: 'High medical risk — withdrawal/seizure precautions' },
         quickAr: [
           'أنا مش جاي أحكم عليك يا رامي. عشان نريحك من الرجفة بأمان، متى كانت آخر مرة شربت فيها؟',
-          'أنت اللي جبت هاد الإشي لحالك، لازم تتحمل نتيجة الشرب.',
-          'واضح جسمك تعبان هسا، خلينا نقيس الضغط والنبض ونتابع أعراضك أول بأول.'
+          'واضح جسمك تعبان هسا، خلينا نقيس الضغط والنبض ونتابع أعراضك أول بأول.',
+          'أنت اللي جبت هاد الإشي لحالك، لازم تتحمل نتيجة الشرب.'
         ],
         quickEn: [
           'I am not here to judge you. To keep you medically safe and ease the shaking, when was your last drink?',
-          'You did this to yourself, now you have to deal with it.',
-          'Your body looks stressed right now; let us check your vitals and monitor your symptoms.'
-        ]
+          'Your body looks stressed right now; let us check your vitals and monitor your symptoms.',
+          'You did this to yourself, now you have to deal with it.'
+        ],
+        localReplies: {
+          greetAr: ['(يمسح العرق عن جبينه) شو بدك مني؟ جاي تعطيني محاضرة أخلاق زي الباقي؟', '(بضيق) أهلاً... بس راسي مصدّع ومعدتي قالبة.'],
+          greetEn: ['(Wipes sweat) What do you want? Another moral lecture?', '(Irritable) Hi... my head is pounding and my stomach feels awful.'],
+          safetyAr: ['(يهدأ دفاعه قليلاً) إذا عشان تريحوني من الرجفة... آخر مرة شربت كانت مبارح المساء قبل حوالي 18 ساعة، وكنت أشرب يومياً آخر سنتين.', '(يمد ذراعه بهدوء) تمام قيس الضغط، حاسس قلبي بيدق بسرعة وعندي غثيان وصداع قوي، بس ما في هلاوس هسا.'],
+          safetyEn: ['(Defensiveness drops) If it helps stop these shakes... my last drink was last evening, about 18 hours ago. I have been drinking daily for two years.', '(Offers arm) Fine, check my vitals. My heart is racing and I feel nauseous, no hallucinations right now.'],
+          empathyAr: ['(يتفاجأ بهدوئك) كويس إنك بتحكي معي باحترام مش كأني مجرم... فعلاً جسمي كله بيوجعني ومش مرتاح.', '(يتنهد) صراحة تعبت من هالدوامة، كل ما أحاول أوقف لحالي الرجفة بترجعني أشرب.'],
+          empathyEn: ['(Surprised by calm respect) Appreciate you treating me like a person, not a criminal... my whole body feels miserable.', '(Sighs) Honestly I am tired of this cycle; every time I quit alone, the shakes pull me back.'],
+          medicalAr: ['في دواء بخفف الرجفة والغثيان هسا؟ خايف يصير معي تشنج زي ما سمعت عن الانسحاب.', 'موافق ألتزم بالمتابعة والسوائل، بس بدي أحس إني بأمان طبياً أول شي.'],
+          medicalEn: ['Is there medication to calm these tremors? I heard withdrawal can cause seizures and that scares me.', 'I will cooperate with fluids and monitoring if it keeps me medically safe.'],
+          exploreAr: ['الموضوع بلّش بعد ما خسرت شغلي قبل سنتين، كنت أشرب عشان أنام وأنسى، وبعدها بطّلت أقدر أوقف.', 'عيلتي جابتني هون اليوم لأني صحيت أرجف وأتعرّق ومش قادر أوقف عإجريّ.'],
+          exploreEn: ['It started after losing my job two years ago—drinking to sleep until I could not stop.', 'My family brought me in today because I woke up shaking and soaked in sweat.'],
+          mistakeAr: ['(يضرب الطاولة بيده) قلتلك ما بدي محاضرات! اطلع برا الغرفة، أنت آخر واحد يحاسبني!', '(يرتفع توتره) شايف ليش ما بحب المستشفيات؟ كله لوم وتنظير!'],
+          mistakeEn: ['(Slaps table) I told you no lectures! Get out—you have no right to judge me!', '(Agitated) This is why I hate hospitals—nothing but blame!'],
+          genericAr: [
+            '(يمسح عرقه ويرتجف) النور بالغرفة قوي شوي، ممكن نخففه؟ راسي بوجعني.',
+            '(يشرب رشفة ماء) قديش بتستمر أعراض الانسحاب هاي؟ بدي أخلص منها.',
+            '(ينظر إليك بجدية) إذا عدّيت هاليومين بأمان، كيف بقدر أكمّل علاج وما أرجع؟',
+            '(يهدأ قليلاً) شكراً إنك بتتابعني بهدوء بدون أحكام.'
+          ],
+          genericEn: [
+            '(Wipes sweat) The room light is too bright for my headache—can we dim it?',
+            '(Sips water) How long do these withdrawal symptoms usually peak?',
+            '(Looks seriously) If I get through these days safely, what follow-up helps prevent relapse?',
+            '(Calmer) Thanks for checking on me without judgment.'
+          ]
+        }
       },
       {
         id: 'psy-08', code: 'PSY-08', cat: 'Neurocognitive', diff: 'easy', color: '#0E7490',
@@ -794,21 +1072,47 @@
         goalEn: 'Use gentle validation and calm redirection without confronting memory gaps.',
         openAr: '(تحمل حقيبتها نحو الباب) صار المغرب! لازم أروح البيت أطبخ للولاد قبل ما يرجعوا من المدرسة!',
         openEn: '(Grabs purse near door) It is evening! I must go home and cook for the kids before school ends!',
-        hintAr: 'لا تجادلها بأن أولادها كبروا؛ اعترف بمشاعر الاهتمام ووجّهها بلطف لنشاط هادئ.',
-        hintEn: 'Avoid correcting abruptly; validate her caring feelings and gently redirect.',
-        safetyKeywords: ['أمان', 'قهوة', 'شاي', 'نستنى', 'أولادك', 'safe', 'tea', 'sit', 'caring'],
+        hintAr: 'لا تصحّح لها بقسوة أن أولادها كبروا؛ استخدم Validation لمشاعر أمومتها ثم وجّهها بلطف لنشاط دافئ (شاي/حديث).',
+        hintEn: 'Avoid abrupt reality confrontation; validate her loving maternal feelings and gently redirect to warm tea or reminiscence.',
+        safetyKeywords: ['شاي', 'قهوة', 'أمان', 'أولادك', 'نقعد', 'أكلة', 'مرتاحة', 'tea', 'safe', 'sit', 'caring', 'children', 'cook'],
         needsSafety: false,
         modelMSE: { appearance: 'Neat, restless pacing', mood: 'Worried, perplexed', thought: 'Disoriented to time/place', perception: 'None', insight: 'Impaired', safety: 'Fall/wandering risk precautions' },
         quickAr: [
           'مبين قديه بتحبي ولادك وبتخافي عليهم. تعالي نقعد نشرب كاسة شاي دافية وإنتِ هون بأمان.',
-          'يا خالتي إنتِ بالمستشفى وولادك صاروا كبار وبشتغلوا، اقعدي مكانك.',
-          'احكيلي شو أكتر أكلة كانوا يحبوها ولادك وإنتِ مرتاحة هون جنبي؟'
+          'احكيلي شو أكتر أكلة كانوا يحبوها ولادك وإنتِ مرتاحة هون جنبي؟',
+          'يا خالتي إنتِ بالمستشفى وولادك صاروا كبار وبشتغلوا، اقعدي مكانك.'
         ],
         quickEn: [
           'It is clear how much you care for your children. Let us sit with warm tea where you are safe.',
-          'You are in the hospital and your kids are grown adults, please sit down.',
-          'Tell me about your children’s favorite dish while we rest here together.'
-        ]
+          'Tell me about your children’s favorite dish while we rest here together.',
+          'You are in the hospital and your kids are grown adults, please sit down.'
+        ],
+        localReplies: {
+          greetAr: ['(تبتسم بحيرة) أهلاً يمّا... بس ما بقدر أطوّل، المغرب أذّن والولاد قربوا يرجعوا.', 'يا هلا حبيبي، بس دلّني وين الباب؟ نسيت وين صفّينا السيارة.'],
+          greetEn: ['(Smiles confusedly) Hello dear... I cannot stay long, sunset is here and the kids will be home soon.', 'Hello sweetheart, could you show me the exit?'],
+          calmingAr: ['(تضع حقيبتها وتجلس بهدوء) الله يرضى عليك يا يمّا... كاسة شاي بالنعناع هسا بتدفّي القلب. بس نطمن عالولاد كمان شوي.', '(تبتسم وتسترخي) الجو هون دافي ومريح، خلينا نقعد شوي قبل ما نمشي.'],
+          calmingEn: ['(Sets purse down and sits) Bless you, dear... warm mint tea sounds lovely. We can check on the kids shortly.', '(Smiles softly) It feels cozy and safe sitting here with you.'],
+          empathyAr: ['(تلمع عيناها بحنان) طبعاً يمّا، الأم بتضل شايلة هم ولادها... كلامك طمّن قلبي.', '(تربت على يدك بلطف) الله يسعدك، وجهك سمح ومريح، بحس إني بأمان جنبك.'],
+          empathyEn: ['(Eyes soften warmly) Of course, a mother always worries for her kids... your kindness calms my heart.', '(Pats your hand gently) You have such a gentle voice; I feel safe beside you.'],
+          exploreAr: ['(تبتسم بفخر) خالد كان يعشق المقلوبة والورق دوالي! كنت أوقف بالمطبخ من الصبح عشان يرجعوا يلاقوا الأكل سخن.', 'أحلى أيام كانت لما نقعد كلنا عالسفرة سوا ونضحك... الدنيا كانت أبسط.'],
+          exploreEn: ['(Smiles proudly) Khaled loved my stuffed grape leaves and maqluba! I cooked all morning so it would be hot.', 'Our happiest moments were all of us laughing around the dinner table.'],
+          lifeAr: ['خالد حكيلي إنه جاي يزورني بس مرات بنسى أي يوم إحنا... المهم إنهم بخير ومبسوطين.', 'هسا لما قعدت شوي حسّيت رجليّ تعبانة، منيح إنك جبتلي الكرسي.'],
+          lifeEn: ['Khaled said he would visit, though I lose track of what day it is... as long as they are well.', 'Now that I sat down, my feet do feel tired—thank you for the chair.'],
+          mistakeAr: ['(ترتبك وتحزن بشدة) لا! كيف كبار؟ أنا قبل شوي ودّعتهم عالمدرسة! ليش بتحكيلي هيك، بدي أطلع هسا!', '(تهز رأسها بقلق ودموع) أنت بتخربطني... وين خالد؟ بدي أروح عالبيت فوراً!'],
+          mistakeEn: ['(Looks distressed and tearful) No! Grown up? I just sent them to school! Why are you confusing me—I want to leave now!', '(Upset) You are wrong! Where is Khaled? Let me go home!'],
+          genericAr: [
+            '(تحتسي رشفة شاي) الله يطعمك الرضا... احكيلي عنك، أكلت اليوم ولا لسه؟',
+            '(تنظر للنافذة بهدوء) الدنيا عتمت برا، القعدة هون بالضوء الدافي أريح بكثير.',
+            '(تبتسم باطمئنان) وجودك جنبي خلّى القلق اللي بقلبي يروح.',
+            '(تمسك حقيبتها بهدوء) خلينا نحكي كمان شوي، سواليفك حلوة وبتسلّي.'
+          ],
+          genericEn: [
+            '(Sips tea calmly) You are so kind... tell me, have you eaten today?',
+            '(Looks at window peacefully) It got dark outside; sitting in this warm light feels much better.',
+            '(Smiles reassured) Having you beside me made that anxious knot fade.',
+            '(Holds purse gently) Let us chat a bit more—I enjoy your company.'
+          ]
+        }
       }
     ];
 
@@ -841,6 +1145,9 @@
 
     let state = {
       lang: localStorage.getItem('hiwar_lang') || 'ar',
+      apiKey: localStorage.getItem('hiwar_api_key') || '',
+      model: localStorage.getItem('hiwar_model') || 'gemini-2.5-flash',
+      proxyUrl: localStorage.getItem('hiwar_proxy_url') || '',
       xp: Number(localStorage.getItem('hiwar_xp') || 0),
       streak: Number(localStorage.getItem('hiwar_streak') || 1),
       history: JSON.parse(localStorage.getItem('hiwar_history') || '[]'),
@@ -857,12 +1164,55 @@
       combo: 0,
       usedTechs: [],
       mistakes: [],
-      safetyChecked: false
+      safetyChecked: false,
+      usedReplyKeys: {},
+      busy: false
     };
 
+    function isLiveEngine() { return Boolean(state.apiKey.trim() || state.proxyUrl.trim()); }
     function allCases() { return [...BASE_CASES, ...state.customCases]; }
 
-    function mascotSVG(mood = 'welcome', size = 148) {
+    function updateEngineUI() {
+      const btn = document.getElementById('engineBtn');
+      const lbl = document.getElementById('engineLabel');
+      const live = isLiveEngine();
+      btn.classList.toggle('live', live);
+      lbl.textContent = live
+        ? (state.lang === 'ar' ? 'متصل مباشر' : 'Live Engine')
+        : (state.lang === 'ar' ? 'محلي ذكي' : 'Smart Local');
+    }
+
+    function openSettings() {
+      document.getElementById('cfg-apiKey').value = state.apiKey;
+      document.getElementById('cfg-model').value = state.model;
+      document.getElementById('cfg-proxy').value = state.proxyUrl;
+      document.getElementById('settingsModal').classList.add('open');
+    }
+    function closeSettings() { document.getElementById('settingsModal').classList.remove('open'); }
+    function saveApiSettings() {
+      state.apiKey = document.getElementById('cfg-apiKey').value.trim();
+      state.model = document.getElementById('cfg-model').value;
+      state.proxyUrl = document.getElementById('cfg-proxy').value.trim();
+      localStorage.setItem('hiwar_api_key', state.apiKey);
+      localStorage.setItem('hiwar_model', state.model);
+      localStorage.setItem('hiwar_proxy_url', state.proxyUrl);
+      updateEngineUI();
+      closeSettings();
+      toast(isLiveEngine()
+        ? (state.lang === 'ar' ? 'تم تفعيل المحادثة الحرة المباشرة!' : 'Live free-chat engine activated!')
+        : (state.lang === 'ar' ? 'تم حفظ الإعدادات (الوضع المحلي الذكي)' : 'Saved (Smart Local Mode)'));
+    }
+    function clearApiSettings() {
+      state.apiKey = ''; state.proxyUrl = '';
+      localStorage.removeItem('hiwar_api_key'); localStorage.removeItem('hiwar_proxy_url');
+      document.getElementById('cfg-apiKey').value = '';
+      document.getElementById('cfg-proxy').value = '';
+      updateEngineUI();
+      closeSettings();
+      toast(state.lang === 'ar' ? 'تم التحويل للوضع المحلي الذكي' : 'Switched to Smart Local Mode');
+    }
+
+    function mascotSVG(mood = 'welcome', size = 140) {
       const shirt = '#0D9488';
       const skin = '#F6D0B1';
       const hair = '#1E293B';
@@ -918,6 +1268,7 @@
       renderGlossChips();
       renderGlossary();
       updateStatsUI();
+      updateEngineUI();
     }
 
     function toggleLanguage() {
@@ -951,9 +1302,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function scrollToCases() {
-      document.getElementById('casesAnchor').scrollIntoView({ behavior: 'smooth' });
-    }
+    function scrollToCases() { document.getElementById('casesAnchor').scrollIntoView({ behavior: 'smooth' }); }
 
     function renderCatChips() {
       const cats = ['all', 'Psychosis', 'Mood', 'Anxiety', 'Personality', 'Substance', 'Neurocognitive'];
@@ -969,13 +1318,12 @@
       const list = allCases().filter(c => {
         if (state.activeCat !== 'all' && c.cat !== state.activeCat) return false;
         if (diff !== 'all' && c.diff !== diff) return false;
-        const hay = `${c.nameAr} ${c.nameEn} ${c.dx} ${c.cat} ${c.code}`.toLowerCase();
-        return hay.includes(q);
+        return `${c.nameAr} ${c.nameEn} ${c.dx} ${c.cat} ${c.code}`.toLowerCase().includes(q);
       });
       document.getElementById('casesGrid').innerHTML = list.map(c => {
         const name = state.lang === 'ar' ? c.nameAr : c.nameEn;
         const desc = state.lang === 'ar' ? c.descAr : c.descEn;
-        const initials = c.code.replace('PSY-', '');
+        const initials = c.code.replace('PSY-', '').replace('CUS-', 'C');
         const best = state.history.filter(h => h.caseId === c.id).reduce((m, x) => Math.max(m, x.score), 0);
         return `<article class="card">
           <div class="case-top">
@@ -1036,13 +1384,15 @@
       state.usedTechs = [];
       state.mistakes = [];
       state.safetyChecked = false;
+      state.usedReplyKeys = {};
+      state.busy = false;
       ['appearance', 'mood', 'thought', 'perception', 'insight', 'safety'].forEach(k => document.getElementById('mse-' + k).value = '');
 
       document.getElementById('studioTitle').textContent = state.lang === 'ar' ? c.nameAr : c.nameEn;
       document.getElementById('studioCode').textContent = c.code;
       document.getElementById('studioPatientName').textContent = state.lang === 'ar' ? c.nameAr : c.nameEn;
       document.getElementById('studioPatientDx').textContent = c.dx;
-      document.getElementById('studioAvatar').innerHTML = patientAvatar(c.color || '#0D9488', c.code.replace('PSY-', ''));
+      document.getElementById('studioAvatar').innerHTML = patientAvatar(c.color || '#0D9488', c.code.replace('PSY-', '').replace('CUS-', 'C'));
       document.getElementById('pane-brief').innerHTML = `
         <p style="font-size:0.88rem;margin-bottom:8px;"><strong>${state.lang === 'ar' ? 'التشخيص:' : 'Diagnosis:'}</strong> ${c.dx}</p>
         <p style="font-size:0.88rem;margin-bottom:8px;"><strong>${state.lang === 'ar' ? 'الهدف:' : 'Goal:'}</strong> ${state.lang === 'ar' ? c.goalAr : c.goalEn}</p>
@@ -1054,7 +1404,7 @@
       document.getElementById('studioMascot').innerHTML = mascotSVG(state.osce ? 'osce' : 'welcome', 110);
       document.getElementById('mentorFeedback').textContent = state.osce
         ? (state.lang === 'ar' ? 'وضع امتحان OSCE مفعّل: 5 دقائق بدون تلميحات.' : 'OSCE Mode active: 5 minutes, no hints.')
-        : (state.lang === 'ar' ? 'ابدأ بالإنصات والتعاطف، وتجنّب الجدال أو الطمأنة الكاذبة.' : 'Start with empathy; avoid arguing or false reassurance.');
+        : (state.lang === 'ar' ? 'اكتب أي رد علاجي بحرية — المريض سيتفاعل مع أسلوبك وسؤالك.' : 'Type freely—the patient responds dynamically to your approach.');
 
       const timerEl = document.getElementById('osceTimer');
       if (state.timerId) clearInterval(state.timerId);
@@ -1087,102 +1437,276 @@
       const c = state.currentCase;
       const list = (state.lang === 'ar' ? c.quickAr : c.quickEn) || [];
       document.getElementById('quickReplies').innerHTML = list.map((txt, idx) =>
-        `<button class="chip" onclick="useQuick(${idx})">${txt.length > 52 ? txt.slice(0, 52) + '…' : txt}</button>`
+        `<button class="chip" onclick="useQuick(${idx})">${txt.length > 50 ? txt.slice(0, 50) + '…' : txt}</button>`
       ).join('');
     }
     function useQuick(idx) {
+      if (state.busy) return;
       const c = state.currentCase;
       const list = state.lang === 'ar' ? c.quickAr : c.quickEn;
       document.getElementById('chatInput').value = list[idx] || '';
       sendMessage();
     }
 
-    function evaluateResponse(text, c) {
-      const t = text.toLowerCase();
+    // ---------- UPGRADED SMART LOCAL ENGINE ----------
+    function normalizeAr(str) {
+      return str.toLowerCase()
+        .replace(/[إأآا]/g, 'ا')
+        .replace(/ى/g, 'ي')
+        .replace(/ة/g, 'ه')
+        .replace(/[ًٌٍَُِّْ]/g, '');
+    }
+
+    function pickNonRepeating(pool, key) {
+      if (!pool || !pool.length) return '';
+      const used = state.usedReplyKeys[key] || 0;
+      state.usedReplyKeys[key] = used + 1;
+      return pool[used % pool.length];
+    }
+
+    function detectIntentAndEvaluate(text, c) {
+      const t = normalizeAr(text);
       const good = [];
       const bad = [];
       let delta = 0;
+      let intent = 'generic';
 
-      if (/مش سامع|لا أسمع|do not hear|don't hear/.test(t)) { good.push('Presenting Reality'); delta += 12; }
-      if (/مبين|أقدر|واضح|ثقيلة|مخوف|معك|بأمان|أسمعك|feel|scary|frighten|heavy|here with you|listen|safe/.test(t)) { good.push('Validation & Empathy'); delta += 10; }
-      if (/شو |كيف |احكيلي|أخبرني|what |how |tell me/.test(t)) { good.push('Open-ended Question'); delta += 8; }
-      if (/نفس|تنفس|breathe|ground/.test(t)) { good.push('Grounding Technique'); delta += 10; }
-      if (/فريق|حدود|جدول|team|boundary|schedule/.test(t)) { good.push('Consistent Boundaries'); delta += 10; }
-      if ((c.safetyKeywords || []).some(k => t.includes(k.toLowerCase()))) {
-        good.push('Safety / Risk Screening'); delta += 14; state.safetyChecked = true;
+      // Check Non-Therapeutic Pitfalls first
+      if (/(^|\s)(ليش|لماذا|why)\b/.test(t)) {
+        bad.push('Asking "Why" (Judgmental)'); delta -= 10; intent = 'mistake';
+      }
+      if (/خيالك|تخيل|ما في حدا|ما في اشي|اطمن|رح تصير منيح|بتصيري احسن|حياتك حلوه|نظاف|بلا وسوسه|كبروا|اقعدي مكانك|imagination|nothing wrong|will be fine|just stop|cheer up|grown adults/.test(t)) {
+        bad.push('False Reassurance / Arguing Reality'); delta -= 14; intent = 'mistake';
+      }
+      if (/جبت هاد|تحمل نتيجه|غلطك|حق عليك|انت السبب|كسل|دلع|مجنون|did this to yourself|your fault|lazy|crazy/.test(t)) {
+        bad.push('Blaming / Judging'); delta -= 18; intent = 'mistake';
+      }
+      if (/اضل معك طول اليوم|اترك باقي الشغل|الوحيد الي بفهمك|stay only with you|ignore the others/.test(t)) {
+        bad.push('Boundary Violation / Reinforcing Splitting'); delta -= 14; intent = 'mistake';
+      }
+      if (/لازم تهدى|وقف فورا|مستحيل تعمل|calm down immediately|impossible/.test(t)) {
+        bad.push('Challenging / Giving Orders'); delta -= 12; intent = 'mistake';
       }
 
-      if (/ليش |why /.test(t)) { bad.push('Asking "Why" (Judgmental)'); delta -= 10; }
-      if (/خيالك|مستحيل|اطمن|بتصيري أحسن|نظاف ١٠٠|imagination|will be fine|stop immediately/.test(t)) { bad.push('False Reassurance / Dismissing'); delta -= 14; }
-      if (/جبت هاد|تحمل نتيجة|did this to yourself|fault/.test(t)) { bad.push('Blaming / Judging'); delta -= 18; }
-      if (/أضل معك طول اليوم|stay only with you/.test(t)) { bad.push('Boundary Violation'); delta -= 14; }
+      // Check Therapeutic Techniques & Intents
+      if (/مش سامع|لا اسمع|ما بسمع|do not hear|don't hear|not hearing/.test(t)) {
+        good.push('Presenting Reality'); delta += 12; if (intent === 'generic') intent = 'reality';
+      }
+      if ((c.safetyKeywords || []).some(k => t.includes(normalizeAr(k))) || /انتحار|تؤذي|تاذي|اذي|خطر|تنهي حياتك|خطة|خطه|تقتل|suicide|hurt yourself|self.?harm|harm|kill|command/.test(t)) {
+        good.push('Safety / Risk Screening'); delta += 14; state.safetyChecked = true;
+        if (intent === 'generic') intent = 'safety';
+      }
+      if (/نفس|تنفس|شهيق|زفير|غرفه هاديه|غرفة هادية|مقعد|ارض|شاي|قهوه|نقعد|استراحه|هدوء|تاجيل|دقيقتين|breathe|breath|ground|quiet|tea|sit|delay|two minutes/.test(t)) {
+        good.push('Grounding / De-escalation'); delta += 10; if (intent === 'generic') intent = 'calming';
+      }
+      if (/فريق|حدود|جدول|مناوب|دقيقه|دقايق|team|boundar|schedule|shift|minutes/.test(t)) {
+        good.push('Consistent Boundaries'); delta += 10; if (intent === 'generic') intent = 'boundary';
+      }
+      if (/دواء|علاج|حبوب|دكتور|ضغط|نبض|فحص|كريم|مرطب|ليثيوم|اكتئاب|medicat|pill|doctor|vitals|ciwa|lotion|ssri|lithium|therapy/.test(t)) {
+        good.push('Clinical Assessment'); delta += 8; if (intent === 'generic') intent = 'medical';
+      }
+      if (/مبين|اقدر|واضح|ثقيله|مخوف|مزعج|معك|بامان|اسمعك|احس|مشاعر|خايف|تعبان|قلق|متعب|بحبك|بتحبي|feel|scary|frighten|heavy|here with you|listen|safe|understand|sorry|caring|hard/.test(t)) {
+        good.push('Validation & Empathy'); delta += 10; if (intent === 'generic') intent = 'empathy';
+      }
+      if (/شو |ماذا |كيف |متى |وين |احكيلي|اخبرني|حدثني|كم |هل |what |how |when |tell me|describe|could you share/.test(t)) {
+        good.push('Open-ended Exploration'); delta += 8; if (intent === 'generic') intent = 'explore';
+      }
+      if (/نوم|نمت|اكل|اكلت|شرب|مي|اهل|امك|ابوك|ولادك|عيله|شغل|جامعه|بيت|sleep|eat|water|family|mom|kids|work|school|home/.test(t)) {
+        if (!good.length) { good.push('Psychosocial Assessment'); delta += 6; }
+        if (intent === 'generic') intent = 'life';
+      }
+      if (/مرحبا|اهلا|السلام|يسعد|صباح|مساء|انا الممرض|اسمي|كيف حالك|كيفك|شو اخبارك|hello|hi |hey|good morning|my name is|i am the nurse/.test(t)) {
+        if (!good.length) { good.push('Introduction & Rapport'); delta += 6; }
+        if (intent === 'generic') intent = 'greet';
+      }
 
-      if (!good.length && !bad.length) delta = 2;
-      return { good, bad, delta };
+      if (!good.length && !bad.length) { delta = 3; good.push('Active Presence'); }
+      return { good, bad, delta, intent };
     }
 
-    function sendMessage() {
+    function generateSmartLocalReply(evalRes, c) {
+      const suf = state.lang === 'ar' ? 'Ar' : 'En';
+      const bank = c.localReplies;
+      if (bank) {
+        const key = evalRes.intent + suf;
+        if (bank[key] && bank[key].length) return pickNonRepeating(bank[key], c.id + '_' + key);
+        const genKey = 'generic' + suf;
+        if (bank[genKey] && bank[genKey].length) return pickNonRepeating(bank[genKey], c.id + '_' + genKey);
+      }
+      // Custom case fallback pool (non-repeating)
+      const customPool = state.lang === 'ar'
+        ? [
+            '(ينظر إليك بانتباه) شكراً إنك سألتني بهالطريقة... من الصبح وأنا مش عارف كيف أشرح اللي بحس فيه.',
+            '(يتنفس بعمق) بصراحة أكتر شي متعبني إن الأفكار ما بتوقف، خصوصاً لما أكون لحالي.',
+            '(يرتاح قليلاً في جلسته) كلامك هادي وبيخليني أحس إنك فعلاً بتسمعني مش بس بتسجّل ملاحظات.',
+            '(يخفض صوته) لو ساعدتني أرتب شو أعمل هسا خطوة بخطوة، بحس رح أرتاح أكثر.'
+          ]
+        : [
+            '(Looks attentively) Thanks for asking that way... all morning it was hard to put this into words.',
+            '(Takes a breath) Honestly what drains me most is how nonstop these feelings get when I am alone.',
+            '(Settles slightly) Your calm tone makes me feel heard instead of rushed.',
+            '(Softly) If we take this one step at a time, I think I can cope a bit better.'
+          ];
+      if (evalRes.bad.length) {
+        return state.lang === 'ar'
+          ? '(ينزعج المريض ويتراجع للخلف) حاسس إنك بتحكم عليّ ومش فاهم اللي بمر فيه...'
+          : '(Pulls back upset) I feel judged—you are not hearing what I am going through...';
+      }
+      return pickNonRepeating(customPool, c.id + '_custom_' + suf);
+    }
+
+    // ---------- LIVE GEMINI API ENGINE ----------
+    async function callGemini(prompt, systemInstruction, expectJson = false) {
+      const body = {
+        systemInstruction: { parts: [{ text: systemInstruction }] },
+        contents: [{ role: 'user', parts: [{ text: prompt }] }],
+        generationConfig: expectJson
+          ? { responseMimeType: 'application/json', temperature: 0.7 }
+          : { temperature: 0.75 }
+      };
+
+      let url = '';
+      if (state.proxyUrl.trim()) {
+        url = state.proxyUrl.trim();
+      } else {
+        url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(state.model)}:generateContent?key=${encodeURIComponent(state.apiKey.trim())}`;
+      }
+
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      if (!res.ok) throw new Error('API HTTP ' + res.status);
+      const data = await res.json();
+      const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      if (!raw) throw new Error('Empty API response');
+      if (expectJson) {
+        const cleaned = raw.replace(/^```json\s*/i, '').replace(/```\s*$/, '').trim();
+        return JSON.parse(cleaned);
+      }
+      return raw;
+    }
+
+    async function getLiveTurnResponse(studentText, c) {
+      const langRule = state.lang === 'ar'
+        ? 'Speak naturally as the patient in authentic Jordanian/Levantine Arabic with brief body language in parentheses like (يتوتر وينظر للباب). Write mentor_tip in concise Arabic with English clinical technique terms.'
+        : 'Speak naturally as the patient in realistic English with brief body language in parentheses. Write mentor_tip in concise English.';
+
+      const transcript = state.messages.map(m => `${m.role === 'student' ? 'Nurse Student' : 'Patient'}: ${m.text}`).join('\n');
+
+      const sys = `You are a Psychiatric Nursing Clinical Simulation engine.
+Case: ${c.nameEn} (${c.dx}).
+Clinical Presentation: ${c.descEn}
+Session Goal: ${c.goalEn}
+Safety Screening Required: ${c.needsSafety ? 'YES' : 'NO'}.
+${langRule}
+Stay 100% realistic in patient_reply—never break character or give clinical advice as the patient.
+React emotionally to the student's actual words: calm down and open up if therapeutic (validation, presenting reality, open-ended questions, direct safety screening, grounding, boundaries); become defensive/distressed if non-therapeutic (arguing, false reassurance, asking "why", blaming, boundary violations).
+Return ONLY valid JSON with keys:
+{
+  "patient_reply": "string",
+  "rapport_delta": integer between -18 and 16,
+  "techniques_used": ["short English technique names if any"],
+  "mistakes_made": ["short English pitfall names if any"],
+  "safety_checked": boolean,
+  "mentor_tip": "one short supervisory sentence"
+}`;
+
+      const prompt = `Conversation so far:\n${transcript}\nNurse Student (latest): ${studentText}\n\nRespond in JSON now.`;
+      return await callGemini(prompt, sys, true);
+    }
+
+    async function sendMessage() {
+      if (state.busy) return;
       const inp = document.getElementById('chatInput');
       const text = inp.value.trim();
       if (!text || !state.currentCase) return;
       inp.value = '';
       const c = state.currentCase;
-      const evalRes = evaluateResponse(text, c);
 
-      state.rapport = Math.max(5, Math.min(100, state.rapport + evalRes.delta));
-      if (evalRes.good.length && !evalRes.bad.length) {
-        state.combo++;
-        state.usedTechs.push(...evalRes.good);
-        document.getElementById('studioMascot').innerHTML = mascotSVG('proud', 110);
-        document.getElementById('mentorFeedback').textContent = (state.lang === 'ar' ? 'رد ممتاز! ' : 'Great! ') + evalRes.good.join(' + ');
-      } else if (evalRes.bad.length) {
-        state.combo = 0;
-        state.mistakes.push(...evalRes.bad);
-        document.getElementById('studioMascot').innerHTML = mascotSVG('concerned', 110);
-        document.getElementById('mentorFeedback').textContent = (state.lang === 'ar' ? 'انتبه: ' : 'Watch out: ') + evalRes.bad.join(' + ');
+      state.busy = true;
+      document.getElementById('sendBtn').disabled = true;
+
+      const studentMsg = { role: 'student', text, note: '' };
+      state.messages.push(studentMsg);
+      renderChat(true);
+
+      let replyText = '';
+      let good = [];
+      let bad = [];
+      let delta = 0;
+      let mentorTip = '';
+
+      if (isLiveEngine()) {
+        try {
+          const ai = await getLiveTurnResponse(text, c);
+          replyText = ai.patient_reply || '';
+          good = Array.isArray(ai.techniques_used) ? ai.techniques_used : [];
+          bad = Array.isArray(ai.mistakes_made) ? ai.mistakes_made : [];
+          delta = Number(ai.rapport_delta) || 0;
+          if (ai.safety_checked) state.safetyChecked = true;
+          mentorTip = ai.mentor_tip || '';
+        } catch (err) {
+          console.warn('Live engine fallback:', err);
+          toast(state.lang === 'ar' ? 'تعذر الاتصال المباشر — تم التبديل للرد المحلي الذكي' : 'Live engine error — used smart local reply');
+          const localEval = detectIntentAndEvaluate(text, c);
+          good = localEval.good; bad = localEval.bad; delta = localEval.delta;
+          replyText = generateSmartLocalReply(localEval, c);
+        }
       } else {
-        document.getElementById('studioMascot').innerHTML = mascotSVG('welcome', 110);
-        document.getElementById('mentorFeedback').textContent = state.lang === 'ar' ? 'رد جيد، حاول استخدام سؤال مفتوح أو تحقق من المشاعر.' : 'Good start—try an open-ended question or validate feelings.';
+        await new Promise(r => setTimeout(r, 420));
+        const localEval = detectIntentAndEvaluate(text, c);
+        good = localEval.good; bad = localEval.bad; delta = localEval.delta;
+        replyText = generateSmartLocalReply(localEval, c);
       }
 
-      const note = [...evalRes.good.map(x => '✓ ' + x), ...evalRes.bad.map(x => '⚠ ' + x)].join(' • ');
-      state.messages.push({ role: 'student', text, note: state.osce ? '' : note });
+      state.rapport = Math.max(5, Math.min(100, state.rapport + delta));
+      if (good.length && !bad.length) {
+        state.combo++;
+        state.usedTechs.push(...good);
+        document.getElementById('studioMascot').innerHTML = mascotSVG('proud', 110);
+        document.getElementById('mentorFeedback').textContent = mentorTip || ((state.lang === 'ar' ? 'رد ممتاز! ' : 'Great! ') + good.join(' + '));
+      } else if (bad.length) {
+        state.combo = 0;
+        state.mistakes.push(...bad);
+        document.getElementById('studioMascot').innerHTML = mascotSVG('concerned', 110);
+        document.getElementById('mentorFeedback').textContent = mentorTip || ((state.lang === 'ar' ? 'انتبه: ' : 'Watch out: ') + bad.join(' + '));
+      } else {
+        document.getElementById('studioMascot').innerHTML = mascotSVG('welcome', 110);
+        document.getElementById('mentorFeedback').textContent = mentorTip || (state.lang === 'ar' ? 'تواصل جيد—حاول استخدام سؤال مفتوح أو تحقق من المشاعر.' : 'Good start—try an open-ended question or validate feelings.');
+      }
 
-      const reply = generatePatientReply(evalRes, c);
-      state.messages.push({ role: 'patient', text: reply });
+      const note = [...good.map(x => '✓ ' + x), ...bad.map(x => '⚠ ' + x)].join(' • ');
+      studentMsg.note = state.osce ? '' : note;
+      state.messages.push({ role: 'patient', text: replyText });
 
-      renderChat();
+      state.busy = false;
+      document.getElementById('sendBtn').disabled = false;
+      renderChat(false);
       updateRapportUI();
     }
 
-    function generatePatientReply(evalRes, c) {
-      if (evalRes.bad.length) {
-        return state.lang === 'ar'
-          ? '(ينزعج المريض ويخفض نظره) أنت مش فاهم شو بحس... ما في داعي أكمّل حكي.'
-          : '(Looks upset and pulls back) You do not understand what I feel... maybe I should stop talking.';
-      }
-      if (state.safetyChecked && c.needsSafety) {
-        return state.lang === 'ar'
-          ? '(يتنفس ببطء ويشعر ببعض الأمان) بصراحة... الأفكار بتيجيني لما أكون لحالي، بس هسا إني بحكي معك خفّف عني شوي.'
-          : '(Exhales slowly, calmer) Honestly... those thoughts come when I am alone, but talking to you helps a little.';
-      }
-      return state.lang === 'ar'
-        ? '(يهدأ قليلاً ويتواصل بصرياً) شكراً إنك بتسمعني بهالطريقة... من الصبح حاسس حالي مش قادر أسيطر على أفكاري.'
-        : '(Relaxes slightly, makes eye contact) Thank you for listening like that... all morning it felt hard to cope.';
-    }
-
-    function renderChat() {
+    function renderChat(showTyping = false) {
       const box = document.getElementById('chatBody');
-      box.innerHTML = state.messages.map(m => `
+      let html = state.messages.map(m => `
         <div class="msg ${m.role === 'student' ? 'msg-student' : 'msg-patient'}">
-          <div>${m.text}</div>
-          ${m.note ? `<div class="msg-note">${m.note}</div>` : ''}
+          <div>${escapeHtml(m.text)}</div>
+          ${m.note ? `<div class="msg-note">${escapeHtml(m.note)}</div>` : ''}
         </div>
       `).join('');
+      if (showTyping) {
+        html += `<div class="msg msg-patient"><div class="typing-dots"><span></span><span></span><span></span></div></div>`;
+      }
+      box.innerHTML = html;
       box.scrollTop = box.scrollHeight;
       const turns = state.messages.filter(m => m.role === 'student').length;
       document.getElementById('turnsBadge').textContent = `${turns} turns`;
       document.getElementById('comboBadge').textContent = `Combo x${state.combo}`;
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
     function updateRapportUI() {
@@ -1204,14 +1728,29 @@
       document.getElementById('pane-' + tab).classList.add('active');
     }
 
-    function finishInterview() {
+    async function finishInterview() {
       if (state.timerId) { clearInterval(state.timerId); state.timerId = null; }
       const c = state.currentCase;
+      if (!c) return;
+
       const uniqGood = [...new Set(state.usedTechs)];
       const uniqBad = [...new Set(state.mistakes)];
       let score = state.rapport + uniqGood.length * 4 - uniqBad.length * 7;
       if (c.needsSafety && !state.safetyChecked) score -= 20;
       score = Math.max(10, Math.min(100, Math.round(score)));
+
+      let aiSummaryHtml = '';
+      if (isLiveEngine() && state.messages.length > 1) {
+        document.getElementById('finishBtn').disabled = true;
+        toast(state.lang === 'ar' ? 'جاري إعداد التقرير السريري المفصل...' : 'Generating clinical debrief...');
+        try {
+          const transcript = state.messages.map(m => `${m.role === 'student' ? 'Student' : 'Patient'}: ${m.text}`).join('\n');
+          const debSys = `You are a Psychiatric Nursing Clinical Instructor evaluating a student interview for ${c.dx}. Reply in ${state.lang === 'ar' ? 'clear Arabic with English medical terms' : 'clear clinical English'}. Return concise bullet points covering: 1) Overall clinical impression, 2) One specific quote to improve with a better alternative, 3) Priority nursing action next.`;
+          const debText = await callGemini(`Goal: ${c.goalEn}\nTranscript:\n${transcript}`, debSys, false);
+          aiSummaryHtml = `<div class="info-box" style="white-space:pre-wrap;"><strong>${state.lang === 'ar' ? 'ملاحظات المشرف السريري على حوارك:' : 'Clinical Instructor Transcript Review:'}</strong>\n${escapeHtml(debText)}</div>`;
+        } catch (e) { console.warn('Debrief skipped:', e); }
+        document.getElementById('finishBtn').disabled = false;
+      }
 
       const xpGain = Math.round(score * 0.6);
       state.xp += xpGain;
@@ -1231,8 +1770,8 @@
       const mseRows = mseFields.map(k => `
         <tr>
           <td><strong>${k.toUpperCase()}</strong></td>
-          <td>${document.getElementById('mse-' + k).value || '—'}</td>
-          <td>${(c.modelMSE && c.modelMSE[k]) || '—'}</td>
+          <td>${escapeHtml(document.getElementById('mse-' + k).value || '—')}</td>
+          <td>${escapeHtml((c.modelMSE && c.modelMSE[k]) || '—')}</td>
         </tr>
       `).join('');
 
@@ -1245,6 +1784,7 @@
         ${c.needsSafety && !state.safetyChecked ? `<div class="alert-box"><strong>Red Flag:</strong> ${state.lang === 'ar' ? 'لم تقم بتقييم خطر السلامة / الانتحار بشكل مباشر!' : 'Direct safety/suicide screening was missed!'}</div>` : ''}
         <div class="good-box"><strong>${state.lang === 'ar' ? 'التقنيات الصحيحة المستخدمة:' : 'Strengths Used:'}</strong> ${uniqGood.length ? uniqGood.join(' • ') : '—'}</div>
         ${uniqBad.length ? `<div class="alert-box"><strong>${state.lang === 'ar' ? 'أخطاء يجب تجنبها:' : 'Areas to Improve:'}</strong> ${uniqBad.join(' • ')}</div>` : ''}
+        ${aiSummaryHtml}
         <div class="card">
           <h3>${state.lang === 'ar' ? 'مقارنة مفكرة MSE الخاصة بك بالنموذج السريري' : 'Your Mini-MSE vs Model MSE'}</h3>
           <table>
@@ -1295,7 +1835,7 @@
       document.getElementById('historyTableWrap').innerHTML = `
         <table>
           <thead><tr><th>Date</th><th>Case</th><th>Diagnosis</th><th>Mode</th><th>Score</th></tr></thead>
-          <tbody>${state.history.map(h => `<tr><td>${h.date}</td><td>${h.caseName}</td><td>${h.dx}</td><td>${h.osce ? 'OSCE' : 'Practice'}</td><td><strong>${h.score}%</strong></td></tr>`).join('')}</tbody>
+          <tbody>${state.history.map(h => `<tr><td>${h.date}</td><td>${escapeHtml(h.caseName)}</td><td>${escapeHtml(h.dx)}</td><td>${h.osce ? 'OSCE' : 'Practice'}</td><td><strong>${h.score}%</strong></td></tr>`).join('')}</tbody>
         </table>
       `;
     }
@@ -1320,7 +1860,7 @@
         descAr: goal, descEn: goal, goalAr: goal, goalEn: goal,
         openAr: opening, openEn: opening,
         hintAr: 'استخدم التعاطف والأسئلة المفتوحة وتقييم السلامة.', hintEn: 'Use empathy, open-ended questions, and safety screening.',
-        safetyKeywords: ['أمان', 'تؤذي', 'safe', 'harm'], needsSafety: false,
+        safetyKeywords: ['أمان', 'تؤذي', 'انتحار', 'safe', 'harm', 'suicide'], needsSafety: false,
         modelMSE: { appearance: 'Custom case', mood: 'Observe live', thought: 'Assess coherence', perception: 'Screen hallucinations', insight: 'Assess awareness', safety: 'Screen risk' },
         quickAr: ['أخبرني أكثر عن اللي بتحس فيه هسا.', 'أنا بسمعك وإنت هون بأمان.'],
         quickEn: ['Tell me more about what you are feeling right now.', 'I am listening and you are safe here.']
@@ -1337,9 +1877,7 @@
       if (!SR) { toast(state.lang === 'ar' ? 'المتصفح لا يدعم الصوت' : 'Voice not supported'); return; }
       const rec = new SR();
       rec.lang = state.lang === 'ar' ? 'ar-JO' : 'en-US';
-      rec.onresult = e => {
-        document.getElementById('chatInput').value = e.results[0][0].transcript;
-      };
+      rec.onresult = e => { document.getElementById('chatInput').value = e.results[0][0].transcript; };
       rec.start();
       toast(state.lang === 'ar' ? 'جاري الاستماع...' : 'Listening...');
     }
@@ -1348,14 +1886,14 @@
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 2200);
+      setTimeout(() => el.classList.remove('show'), 2500);
     }
 
     document.getElementById('chatInput').addEventListener('keydown', e => {
       if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
     });
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeBrief();
+      if (e.key === 'Escape') { closeBrief(); closeSettings(); }
     });
 
     // Init
